@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sohelranacludaw.github.io/bijoy-typing-club/sitemap.xml
