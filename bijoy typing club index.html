@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>বিজয় ক্লাব — বাংলা বিজয় কিবোর্ড টাইপিং শেখার সেরা ফ্রি ওয়েবসাইট</title>
+  <meta name="description" content="বিজয় ৫২ কিবোর্ডে বাংলা টাচ-টাইপিং শিখুন একদম শুরু থেকে প্রো লেভেল পর্যন্ত। ১০০টি ইন্টারেক্টিভ লেসন, ভার্চুয়াল হাতের গাইড, যুক্তবর্ণ চার্ট ও লাইভ স্পিড টেস্ট।">
+  <meta name="keywords" content="Bijoy typing practice, বাংলা বিজয় টাইপিং, Bijoy 52 keyboard tutorial, Bangla typing club, বিজয় কিবোর্ড, bangla typing test online">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="বিজয় ক্লাব — বাংলা বিজয় ৫২ টাইপিং প্রশিক্ষক">
+  <meta property="og:description" content="১০০টি ধাপে ধাপে সাজানো বাংলা বিজয় টাইপিং লেসন, ভার্চুয়াল হাতের গাইড ও ফ্রি টাইপিং প্যাড।">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--ink);
+      margin: 0;
+      min-height: 100vh;
+    }
+    .font-en { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* Finger color coding for touch typing */
+    .f-l-pinky { border-bottom: 3px solid #f43f5e; }
+    .f-l-ring  { border-bottom: 3px solid #f97316; }
+    .f-l-mid   { border-bottom: 3px solid #eab308; }
+    .f-l-index { border-bottom: 3px solid #22c55e; }
+    .f-r-index { border-bottom: 3px solid #06b6d4; }
+    .f-r-mid   { border-bottom: 3px solid #3b82f6; }
+    .f-r-ring  { border-bottom: 3px solid #8b5cf6; }
+    .f-r-pinky { border-bottom: 3px solid #ec4899; }
+    .f-thumb   { border-bottom: 3px solid #64748b; }
+
+    .kb-key {
+      user-select: none;
+      transition: transform 0.08s ease, background-color 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      position: relative;
+    }
+    .kb-key.active-target {
+      background: #0ea5e9 !important;
+      color: #ffffff !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 0 0 5px rgba(14, 165, 233, 0.28), 0 0 0 11px rgba(14, 165, 233, 0.12), 0 4px 12px rgba(2, 132, 199, 0.35);
+      transform: translateY(-2px);
+      z-index: 5;
+      animation: keyPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes keyPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.30), 0 0 0 10px rgba(14, 165, 233, 0.10); }
+      50% { box-shadow: 0 0 0 6px rgba(14, 165, 233, 0.38), 0 0 0 15px rgba(14, 165, 233, 0.16); }
+    }
+    .hand-finger {
+      fill: rgba(255, 255, 255, 0.08);
+      stroke: #94a3b8;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.16s ease, fill 0.16s ease, stroke-width 0.16s ease, filter 0.16s ease;
+    }
+    .hand-palm {
+      fill: rgba(255, 255, 255, 0.04);
+      stroke: #94a3b8;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .hand-finger.finger-active {
+      stroke: #0284c7 !important;
+      fill: rgba(14, 165, 233, 0.22) !important;
+      stroke-width: 3.4 !important;
+      filter: drop-shadow(0 0 5px rgba(14, 165, 233, 0.55));
+    }
+    .hand-finger.finger-shift-active {
+      stroke: #d97706 !important;
+      fill: rgba(245, 158, 11, 0.24) !important;
+      stroke-width: 3.2 !important;
+      filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.55));
+    }
+    .kb-key.active-target .key-en,
+    .kb-key.active-target .key-bn-shift,
+    .kb-key.active-target .key-bn {
+      color: #ffffff !important;
+    }
+    .kb-key.active-shift {
+      background: #f59e0b !important;
+      color: #ffffff !important;
+      border-color: #d97706 !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+      transform: translateY(-2px);
+    }
+    .kb-key.key-correct {
+      background: #10b981 !important;
+      color: #ffffff !important;
+      transform: translateY(1px);
+    }
+    .kb-key.key-wrong {
+      background: #f43f5e !important;
+      color: #ffffff !important;
+      animation: shake 0.18s ease-in-out;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .char-current {
+      background: rgba(14, 165, 233, 0.18);
+      border-bottom: 3px solid #0284c7;
+      border-radius: 6px;
+    }
+    .char-correct { color: #059669; }
+    .char-wrong { color: #e11d48; background: rgba(244, 63, 94, 0.12); border-radius: 4px; }
+    .star-pop {
+      animation: starPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes starPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .typing-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: #0284c7;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 cursor-pointer" id="nav-brand">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          বি
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-slate-900 text-base sm:text-lg tracking-tight">বিজয় ক্লাব</div>
+          <div class="text-[11px] text-slate-500 font-en -mt-0.5">Bijoy 52 Typing Trainer</div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar">
+        <button data-tab="courses" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-semibold transition bg-sky-50 text-sky-700 whitespace-nowrap">কোর্স ও লেসন</button>
+        <button data-tab="practice" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-semibold transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">ফ্রি প্র্যাকটিস</button>
+        <button data-tab="chart" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-semibold transition text-slate-600 hover:bg-slate-100 whitespace-nowrap">লেআউট চার্ট</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-sound" title="সাউন্ড চালু/বন্ধ" class="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition" aria-label="সাউন্ড টগল">
+          <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+          <svg id="icon-sound-off" class="w-4 h-4 hidden text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== VIEW 1: COURSES / DASHBOARD ==================== -->
+    <section id="view-courses" class="space-y-6">
+      <!-- Hero Progress Card -->
+      <div class="bg-gradient-to-br from-sky-600 via-sky-500 to-teal-500 rounded-2xl p-6 sm:p-7 text-white shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-medium tracking-wide">Typing Jungle স্টাইল • বিজয় ৫২</span>
+            <h1 class="text-2xl sm:text-3xl font-bold leading-snug">দশ আঙুলে বাংলা বিজয় টাইপিং শিখুন</h1>
+            <p class="text-sky-100 text-sm sm:text-base max-w-xl">
+              কিবোর্ডে কোনো সফটওয়্যার ইনস্টল করা ছাড়াই আপনার সাধারণ ইংরেজি কিবোর্ডে টাইপ করুন — স্ক্রিনেই দেখাবে কোন আঙুল দিয়ে কোন বাটন চাপতে হবে।
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <div class="bg-white/15 backdrop-blur rounded-xl px-4 py-2.5 text-center min-w-[82px]">
+              <div id="stat-completed" class="text-2xl font-bold font-en">0/100</div>
+              <div class="text-[11px] text-sky-100">সম্পন্ন লেসন</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur rounded-xl px-4 py-2.5 text-center min-w-[82px]">
+              <div id="stat-stars" class="text-2xl font-bold font-en">0</div>
+              <div class="text-[11px] text-sky-100">মোট স্টার</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur rounded-xl px-4 py-2.5 text-center min-w-[82px]">
+              <div id="stat-best-wpm" class="text-2xl font-bold font-en">0</div>
+              <div class="text-[11px] text-sky-100">সেরা WPM</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5">
+          <div class="flex justify-between text-xs text-sky-100 mb-1.5">
+            <span>সামগ্রিক অগ্রগতি</span>
+            <span id="stat-progress-pct" class="font-en font-semibold">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-white/25 rounded-full overflow-hidden">
+            <div id="stat-progress-bar" class="h-full bg-amber-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Modules Grid -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-bold text-slate-800">কোর্স সূচিপত্র (১০০টি প্রো লেসন)</h2>
+        <button id="btn-reset-progress" class="text-xs text-slate-500 hover:text-rose-600 font-medium transition">প্রগ্রেস রিসেট</button>
+      </div>
+      <div id="module-filters" class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-1">
+        <button data-filter="all" class="mod-filter px-3 py-1.5 rounded-full text-xs font-bold bg-sky-600 text-white whitespace-nowrap transition">সব (১০০)</button>
+        <button data-filter="basic" class="mod-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 whitespace-nowrap transition">বর্ণমালা (L01–L14)</button>
+        <button data-filter="jukt" class="mod-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 whitespace-nowrap transition">যুক্তবর্ণ ও কার (L15–L30)</button>
+        <button data-filter="freq" class="mod-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 whitespace-nowrap transition">বহুল ব্যবহৃত বর্ণ ও শব্দ (L31–L65)</button>
+        <button data-filter="pro" class="mod-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 whitespace-nowrap transition">অ্যাডভান্সড ও স্পিড প্রো (L66–L100)</button>
+      </div>
+      <div id="modules-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE TYPING LESSON ==================== -->
+    <section id="view-lesson" class="hidden space-y-4">
+      <!-- Top Controls Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-sm">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="btn-back-courses" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition shrink-0" title="কোর্সে ফিরে যান">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="min-w-0">
+            <div id="lesson-title" class="font-bold text-slate-900 truncate">লেসন</div>
+            <div id="lesson-subtitle" class="text-xs text-slate-500 truncate"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-5 text-sm">
+          <div class="text-center">
+            <div class="text-[11px] text-slate-500">গতি</div>
+            <div class="font-bold text-sky-600 font-en"><span id="live-wpm">0</span> <span class="text-[10px] font-normal text-slate-400">WPM</span></div>
+          </div>
+          <div class="text-center">
+            <div class="text-[11px] text-slate-500">সঠিকতা</div>
+            <div class="font-bold text-emerald-600 font-en"><span id="live-acc">100</span>%</div>
+          </div>
+          <div class="text-center">
+            <div class="text-[11px] text-slate-500">সময়</div>
+            <div id="live-time" class="font-bold text-slate-700 font-en">00:00</div>
+          </div>
+          <div class="flex items-center gap-1.5 pl-2 border-l border-slate-200">
+            <button id="btn-toggle-hands" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 transition">হাতের গাইড</button>
+            <button id="btn-toggle-kb" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition">কিবোর্ড লুকান</button>
+            <button id="btn-restart-lesson" class="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition" title="পুনরায় শুরু">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bar for current lesson -->
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+        <div id="lesson-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-150" style="width: 0%"></div>
+      </div>
+
+      <!-- Typing Arena Card -->
+      <div id="typing-arena" tabindex="0" class="bg-white rounded-2xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none p-5 sm:p-8 shadow-sm transition cursor-text space-y-5">
+        <!-- Current Target Prompt -->
+        <div class="text-center space-y-2">
+          <div id="lesson-step-label" class="text-xs font-semibold text-slate-400 uppercase tracking-wider">কিবোর্ডে টাইপ শুরু করুন</div>
+          <div id="target-bangla-display" class="text-3xl sm:text-5xl font-bold text-slate-900 min-h-[3.5rem] flex flex-wrap items-center justify-center gap-x-2 gap-y-2 leading-relaxed"></div>
+        </div>
+
+        <!-- Sequence Hint for Current Item -->
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5" id="key-sequence-pills"></div>
+          <div id="finger-guide-badge" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            <span id="finger-guide-text">প্রস্তুত</span>
+          </div>
+        </div>
+
+        <!-- Hidden / Mobile-friendly helper notice -->
+        <div id="typing-focus-warning" class="hidden text-center text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg py-1.5 px-3">
+          টাইপ করতে এই বক্সে ক্লিক করুন অথবা আপনার কিবোর্ডের যেকোনো বাটন চাপুন
+        </div>
+      </div>
+
+      <!-- Virtual Bijoy Keyboard -->
+      <div id="virtual-keyboard-wrap" class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm overflow-x-auto">
+        <div class="relative min-w-[680px] max-w-4xl mx-auto pb-12">
+          <div id="virtual-keyboard" class="space-y-1.5"></div>
+          <!-- Translucent TypingClub-style Virtual Hands Overlay -->
+          <svg id="hands-overlay" viewBox="0 0 900 320" preserveAspectRatio="xMidYMax meet"
+               class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[215px] opacity-85 z-10"
+               aria-hidden="true">
+            <!-- LEFT HAND -->
+            <g id="hand-left">
+              <!-- Palm -->
+              <path class="hand-palm" d="M 110 315 L 110 250 C 110 220 135 205 160 205 L 285 205 C 315 205 335 225 335 255 L 335 315" />
+              <!-- Left Pinky -->
+              <path data-finger="f-l-pinky" class="hand-finger" d="M 122 238 L 122 152 C 122 132 150 132 150 152 L 150 225" />
+              <!-- Left Ring -->
+              <path data-finger="f-l-ring" class="hand-finger" d="M 164 220 L 164 114 C 164 92 198 92 198 114 L 198 214" />
+              <!-- Left Middle -->
+              <path data-finger="f-l-mid" class="hand-finger" d="M 212 214 L 212 96 C 212 72 248 72 248 96 L 248 214" />
+              <!-- Left Index -->
+              <path data-finger="f-l-index" class="hand-finger" d="M 262 218 L 262 114 C 262 92 298 92 298 114 L 298 228" />
+              <!-- Left Thumb -->
+              <path data-finger="f-thumb-l" class="hand-finger" d="M 318 265 L 352 214 C 364 196 390 212 378 232 L 336 296" />
+            </g>
+
+            <!-- RIGHT HAND -->
+            <g id="hand-right">
+              <!-- Palm -->
+              <path class="hand-palm" d="M 555 315 L 555 255 C 555 225 575 205 605 205 L 730 205 C 755 205 780 220 780 250 L 780 315" />
+              <!-- Right Thumb -->
+              <path data-finger="f-thumb-r" class="hand-finger" d="M 554 296 L 512 232 C 500 212 526 196 538 214 L 572 265" />
+              <!-- Right Index -->
+              <path data-finger="f-r-index" class="hand-finger" d="M 592 228 L 592 114 C 592 92 628 92 628 114 L 628 218" />
+              <!-- Right Middle -->
+              <path data-finger="f-r-mid" class="hand-finger" d="M 642 214 L 642 96 C 642 72 678 72 678 96 L 678 214" />
+              <!-- Right Ring -->
+              <path data-finger="f-r-ring" class="hand-finger" d="M 692 214 L 692 114 C 692 92 726 92 726 114 L 726 220" />
+              <!-- Right Pinky -->
+              <path data-finger="f-r-pinky" class="hand-finger" d="M 740 225 L 740 152 C 740 132 768 132 768 152 L 768 238" />
+            </g>
+          </svg>
+        </div>
+        <!-- Finger Legend -->
+        <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>বাম কনিষ্ঠা</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>বাম অনামিকা</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-yellow-500"></span>বাম মধ্যমা</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-green-500"></span>বাম তর্জনী</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-500"></span>ডান তর্জনী</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-500"></span>ডান মধ্যমা</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-violet-500"></span>ডান অনামিকা</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-pink-500"></span>ডান কনিষ্ঠা</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: FREE BIJOY PRACTICE ==================== -->
+    <section id="view-practice" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">ফ্রি বিজয় টাইপিং প্যাড</h2>
+            <p class="text-sm text-slate-500">এখানে ইংরেজি কিবোর্ডেই সরাসরি বিজয় লেআউটে বাংলা লিখুন (Ctrl+Alt+B লাগবে না!)।</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-copy-practice" class="px-3.5 py-2 rounded-lg bg-sky-600 text-white text-xs sm:text-sm font-semibold hover:bg-sky-700 transition">কপি করুন</button>
+            <button id="btn-clear-practice" class="px-3.5 py-2 rounded-lg border border-slate-200 text-slate-600 text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">মুছে ফেলুন</button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div id="practice-output" tabindex="0" class="min-h-[180px] p-4 rounded-xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none bg-slate-50 text-2xl sm:text-3xl leading-relaxed text-slate-900 whitespace-pre-wrap break-words cursor-text"><span class="text-slate-400 text-lg">এখানে ক্লিক করে টাইপ শুরু করুন... (যেমন: <span class="font-en font-semibold">gvjg</span> নয়, লিখুন <span class="font-en font-semibold">dfg</span> বা <span class="font-en font-semibold">f+j</span> = কা)</span></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <div>সর্বশেষ কি: <span id="practice-last-key" class="font-en font-semibold text-slate-700">—</span></div>
+            <div>মোট অক্ষর: <span id="practice-char-count" class="font-en font-semibold text-slate-700">0</span> • শব্দ: <span id="practice-word-count" class="font-en font-semibold text-slate-700">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Quick Tips -->
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-slate-800 text-sm mb-1">স্বরবর্ণ লেখার নিয়ম</div>
+          <p class="text-xs text-slate-600 leading-relaxed"><span class="font-en font-semibold">g</span> চেপে কার-চিহ্ন চাপুন। যেমন: ই = <span class="font-en bg-slate-100 px-1 rounded">g+d</span>, আ = <span class="font-en bg-slate-100 px-1 rounded">g+f</span>, এ = <span class="font-en bg-slate-100 px-1 rounded">g+c</span>।</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-slate-800 text-sm mb-1">যুক্তবর্ণ লেখার নিয়ম</div>
+          <p class="text-xs text-slate-600 leading-relaxed"><span class="font-en font-semibold">g</span> হলো হসন্ত (Link)। যেমন: ক্ষ = <span class="font-en bg-slate-100 px-1 rounded">j+g+Shift+N</span>, ক্ত = <span class="font-en bg-slate-100 px-1 rounded">j+g+k</span>।</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-slate-800 text-sm mb-1">কার ও রেফ বসানোর নিয়ম</div>
+          <p class="text-xs text-slate-600 leading-relaxed">ি, ে, ৈ আগে বসে (<span class="font-en bg-slate-100 px-1 rounded">d+j</span> = কি)। রেফ (<span class="font-en bg-slate-100 px-1 rounded">Shift+A</span>) বর্ণের পরে বসে (<span class="font-en bg-slate-100 px-1 rounded">m+Shift+A</span> = র্ম)।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: LAYOUT CHART ==================== -->
+    <section id="view-chart" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-1">বিজয় ৫২ কিবোর্ড লেআউট চার্ট</h2>
+        <p class="text-sm text-slate-500 mb-5">প্রতিটি ইংরেজি কি-এর Normal এবং Shift অবস্থানে কোন বাংলা অক্ষর আছে তা নিচে দেখুন।</p>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <h3 class="text-sm font-bold text-sky-700 mb-2.5">ব্যঞ্জনবর্ণ ও বিশেষ বর্ণ</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 text-xs">
+                  <tr>
+                    <th class="px-3 py-2">কিবোর্ড কি</th>
+                    <th class="px-3 py-2">Normal</th>
+                    <th class="px-3 py-2">Shift সহ</th>
+                  </tr>
+                </thead>
+                <tbody id="chart-consonants" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-sm font-bold text-teal-700 mb-2.5">স্বরবর্ণ ও কার-চিহ্ন</h3>
+              <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-slate-50 text-slate-600 text-xs">
+                    <tr>
+                      <th class="px-3 py-2">কার / বর্ণ</th>
+                      <th class="px-3 py-2">কার-এর কি</th>
+                      <th class="px-3 py-2">স্বরবর্ণের কি</th>
+                    </tr>
+                  </thead>
+                  <tbody id="chart-vowels" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-indigo-700 mb-2.5">বহুল ব্যবহৃত যুক্তবর্ণ</h3>
+              <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-slate-50 text-slate-600 text-xs">
+                    <tr>
+                      <th class="px-3 py-2">যুক্তবর্ণ</th>
+                      <th class="px-3 py-2">কিবোর্ড সিকোয়েন্স</th>
+                    </tr>
+                  </thead>
+                  <tbody id="chart-juktakkhor" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Result Modal -->
+  <div id="result-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl space-y-5">
+      <div class="space-y-1">
+        <div id="modal-badge" class="text-xs font-bold uppercase tracking-wider text-emerald-600">চমৎকার হয়েছে!</div>
+        <h3 id="modal-lesson-title" class="text-xl font-bold text-slate-900">লেসন সম্পন্ন</h3>
+      </div>
+
+      <div id="modal-stars" class="flex items-center justify-center gap-2 text-4xl"></div>
+
+      <div class="grid grid-cols-3 gap-3 bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+        <div>
+          <div class="text-xs text-slate-500">গতি</div>
+          <div id="modal-wpm" class="text-xl font-bold text-sky-600 font-en">0 WPM</div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500">সঠিকতা</div>
+          <div id="modal-acc" class="text-xl font-bold text-emerald-600 font-en">100%</div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500">সময়</div>
+          <div id="modal-time" class="text-xl font-bold text-slate-700 font-en">00:00</div>
+        </div>
+      </div>
+
+      <p id="modal-feedback" class="text-sm text-slate-600"></p>
+
+      <div class="flex items-center gap-3 pt-1">
+        <button id="btn-modal-retry" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 transition">আবার চেষ্টা করুন</button>
+        <button id="btn-modal-next" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 font-semibold text-white hover:bg-sky-700 transition">পরবর্তী লেসন →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-2 rounded-full shadow-lg transition"></div>
+
+  <script>
+    // =========================================================================
+    // 1. BIJOY 52 STANDARD KEY MAPPING & FINGER METADATA
+    // =========================================================================
+    const BIJOY_KEYS = {
+      '1': { n: '১', s: '!', f: 'f-l-pinky', fn: 'বাম কনিষ্ঠা' },
+      '2': { n: '২', s: '@', f: 'f-l-ring',  fn: 'বাম অনামিকা' },
+      '3': { n: '৩', s: '#', f: 'f-l-mid',   fn: 'বাম মধ্যমা' },
+      '4': { n: '৪', s: '৳', f: 'f-l-index', fn: 'বাম তর্জনী' },
+      '5': { n: '৫', s: '%', f: 'f-l-index', fn: 'বাম তর্জনী' },
+      '6': { n: '৬', s: '^', f: 'f-r-index', fn: 'ডান তর্জনী' },
+      '7': { n: '৭', s: 'ঁ', f: 'f-r-index', fn: 'ডান তর্জনী' },
+      '8': { n: '৮', s: '*', f: 'f-r-mid',   fn: 'ডান মধ্যমা' },
+      '9': { n: '৯', s: '(', f: 'f-r-ring',  fn: 'ডান অনামিকা' },
+      '0': { n: '০', s: ')', f: 'f-r-pinky', fn: 'ডান কনিষ্ঠা' },
+
+      'q': { n: 'ঙ', s: 'ং', f: 'f-l-pinky', fn: 'বাম কনিষ্ঠা' },
+      'w': { n: 'য', s: 'য়', f: 'f-l-ring',  fn: 'বাম অনামিকা' },
+      'e': { n: 'ড', s: 'ঢ', f: 'f-l-mid',   fn: 'বাম মধ্যমা' },
+      'r': { n: 'প', s: 'ফ', f: 'f-l-index', fn: 'বাম তর্জনী' },
+      't': { n: 'ট', s: 'ঠ', f: 'f-l-index', fn: 'বাম তর্জনী' },
+      'y': { n: 'চ', s: 'ছ', f: 'f-r-index', fn: 'ডান তর্জনী' },
+      'u': { n: 'জ', s: 'ঝ', f: 'f-r-index', fn: 'ডান তর্জনী' },
+      'i': { n: 'হ', s: 'ঞ', f: 'f-r-mid',   fn: 'ডান মধ্যমা' },
+      'o': { n: 'গ', s: 'ঘ', f: 'f-r-ring',  fn: 'ডান অনামিকা' },
+      'p': { n: 'ড়', s: 'ঢ়', f: 'f-r-pinky', fn: 'ডান কনিষ্ঠা' },
+
+      'a': { n: 'ৃ', s: 'র্', f: 'f-l-pinky', fn: 'বাম কনিষ্ঠা' },
+      's': { n: 'ু', s: 'ূ', f: 'f-l-ring',  fn: 'বাম অনামিকা' },
+      'd': { n: 'ি', s: 'ী', f: 'f-l-mid',   fn: 'বাম মধ্যমা' },
+      'f': { n: 'া', s: 'অ', f: 'f-l-index', fn: 'বাম তর্জনী' },
+      'g': { n: '্', s: '।', f: 'f-l-index', fn: 'বাম তর্জনী' },
+      'h': { n: 'ব', s: 'ভ', f: 'f-r-index', fn: 'ডান তর্জনী' },
+      'j': { n: 'ক', s: 'খ', f: 'f-r-index', fn: 'ডান তর্জনী' },
+      'k': { n: 'ত', s: 'থ', f: 'f-r-mid',   fn: 'ডান মধ্যমা' },
+      'l': { n: 'দ', s: 'ধ', f: 'f-r-ring',  fn: 'ডান অনামিকা' },
+
+      'z': { n: '্র', s: '্য', f: 'f-l-pinky', fn: 'বাম কনিষ্ঠা' },
+      'x': { n: 'ও', s: 'ৗ', f: 'f-l-ring',  fn: 'বাম অনামিকা' },
+      'c': { n: 'ে', s: 'ৈ', f: 'f-l-mid',   fn: 'বাম মধ্যমা' },
+      'v': { n: 'র', s: 'ল', f: 'f-l-index', fn: 'বাম তর্জনী' },
+      'b': { n: 'ন', s: 'ণ', f: 'f-l-index', fn: 'বাম তর্জনী' },
+      'n': { n: 'স', s: 'ষ', f: 'f-r-index', fn: 'ডান তর্জনী' },
+      'm': { n: 'ম', s: 'শ', f: 'f-r-index', fn: 'ডান তর্জনী' },
+
+      '\\': { n: 'ৎ', s: 'ঃ', f: 'f-r-pinky', fn: 'ডান কনিষ্ঠা' },
+      ',':  { n: ',', s: '<', f: 'f-r-mid',   fn: 'ডান মধ্যমা' },
+      '.':  { n: '.', s: '>', f: 'f-r-ring',  fn: 'ডান অনামিকা' },
+      '/':  { n: '/', s: '?', f: 'f-r-pinky', fn: 'ডান কনিষ্ঠা' },
+      ' ':  { n: 'Space', s: 'Space', f: 'f-thumb', fn: 'বৃদ্ধাঙ্গুলি (Space)' }
+    };
+
+    const KB_ROWS = [
+      ['1','2','3','4','5','6','7','8','9','0','\\'],
+      ['q','w','e','r','t','y','u','i','o','p'],
+      ['a','s','d','f','g','h','j','k','l'],
+      ['SHIFT_L','z','x','c','v','b','n','m','SHIFT_R'],
+      [' ']
+    ];
+
+    // =========================================================================
+    // 2. CURRICULUM (Typing Jungle Style Modules & Lessons)
+    // =========================================================================
+    const MODULES = [
+      {
+        id: 'm1',
+        title: 'ধাপ ১: স্বরবর্ণ (চার্ট ১: অ – ঔ)',
+        desc: 'আপনার প্রথম ছবির ক্রম অনুযায়ী স্বরবর্ণ শিখে অনুশীলন করুন।',
+        color: 'sky',
+        lessons: [
+          {
+            id: 1, type: 'শেখা', title: 'চার্ট ১: অ, আ, ই, ঈ, উ, ঊ, ঋ, এ, ঐ, ও, ঔ', goal: 12,
+            desc: 'ছবির প্রথম টেবিলের ক্রম অনুযায়ী সবগুলো স্বরবর্ণ অনুশীলন করুন।',
+            items: [
+              { bn: 'অ', keys: ['F'] }, { bn: 'আ', keys: ['g','f'] },
+              { bn: 'ই', keys: ['g','d'] }, { bn: 'ঈ', keys: ['g','D'] },
+              { bn: 'উ', keys: ['g','s'] }, { bn: 'ঊ', keys: ['g','S'] },
+              { bn: 'ঋ', keys: ['g','a'] }, { bn: 'এ', keys: ['g','c'] },
+              { bn: 'ঐ', keys: ['g','C'] }, { bn: 'ও', keys: ['x'] },
+              { bn: 'ঔ', keys: ['g','X'] }
+            ]
+          },
+          {
+            id: 2, type: 'শব্দ', title: 'চার্ট ১ অনুশীলন (শুধু স্বরবর্ণ জোড়া)', goal: 14,
+            desc: 'শুধুমাত্র স্বরবর্ণগুলো দ্রুত ও নির্ভুলভাবে চেনার অনুশীলন।',
+            items: [
+              { bn: 'অআ', keys: ['F','g','f'] }, { bn: 'ইঈ', keys: ['g','d','g','D'] },
+              { bn: 'উঊ', keys: ['g','s','g','S'] }, { bn: 'এঐ', keys: ['g','c','g','C'] },
+              { bn: 'ওঔ', keys: ['x','g','X'] }, { bn: 'ঋআ', keys: ['g','a','g','f'] },
+              { bn: 'অই', keys: ['F','g','d'] }, { bn: 'ওই', keys: ['x','g','d'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm2',
+        title: 'ধাপ ২: ব্যঞ্জনবর্ণ — ক থেকে ঞ (চার্ট ২)',
+        desc: 'দ্বিতীয় ছবির ক্রম: নতুন বর্ণ → শুধু ওই বর্ণের শব্দ → আগের স্বরবর্ণসহ রিভিউ।',
+        color: 'teal',
+        lessons: [
+          {
+            id: 3, type: 'শেখা', title: 'চার্ট ২: ক, খ, গ, ঘ, ঙ, চ, ছ, জ, ঝ, ঞ', goal: 13,
+            desc: 'J, Shift+J, O, Shift+O, Q, Y, Shift+Y, U, Shift+U, Shift+I।',
+            items: [
+              { bn: 'ক', keys: ['j'] }, { bn: 'খ', keys: ['J'] },
+              { bn: 'গ', keys: ['o'] }, { bn: 'ঘ', keys: ['O'] },
+              { bn: 'ঙ', keys: ['q'] }, { bn: 'চ', keys: ['y'] },
+              { bn: 'ছ', keys: ['Y'] }, { bn: 'জ', keys: ['u'] },
+              { bn: 'ঝ', keys: ['U'] }, { bn: 'ঞ', keys: ['I'] }
+            ]
+          },
+          {
+            id: 4, type: 'শব্দ', title: 'চার্ট ২ শব্দ অনুশীলন (শুধু ক – ঞ)', goal: 15,
+            desc: 'শুধুমাত্র ক থেকে ঞ বর্ণগুলো দিয়ে তৈরি সহজ শব্দ ও জোড়া।',
+            items: [
+              { bn: 'গজ', keys: ['o','u'] }, { bn: 'কচ', keys: ['j','y'] },
+              { bn: 'চক', keys: ['y','j'] }, { bn: 'খজ', keys: ['J','u'] },
+              { bn: 'ছক', keys: ['Y','j'] }, { bn: 'ঝক', keys: ['U','j'] },
+              { bn: 'গছ', keys: ['o','Y'] }, { bn: 'কখগ', keys: ['j','J','o'] }
+            ]
+          },
+          {
+            id: 5, type: 'রিভিউ', title: 'রিভিউ: চার্ট ১ (স্বরবর্ণ) + চার্ট ২ (ক–ঞ)', goal: 16,
+            desc: 'আগের স্বরবর্ণ ও নতুন ক–ঞ বর্ণ মিলিয়ে অনুশীলন করুন।',
+            items: [
+              { bn: 'অজ', keys: ['F','u'] }, { bn: 'আগ', keys: ['g','f','o'] },
+              { bn: 'ইছ', keys: ['g','d','Y'] }, { bn: 'ওক', keys: ['x','j'] },
+              { bn: 'এচ', keys: ['g','c','y'] }, { bn: 'গজ', keys: ['o','u'] },
+              { bn: 'আচ', keys: ['g','f','y'] }, { bn: 'অঘ', keys: ['F','O'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm3',
+        title: 'ধাপ ৩: ব্যঞ্জনবর্ণ — ট থেকে ন (চার্ট ৩)',
+        desc: 'তৃতীয় ছবির ক্রম: ট–ন বর্ণ শিখে শুধু নতুন বর্ণের শব্দ ও আগের সব মিলিয়ে রিভিউ।',
+        color: 'indigo',
+        lessons: [
+          {
+            id: 6, type: 'শেখা', title: 'চার্ট ৩: ট, ঠ, ড, ঢ, ণ, ত, থ, দ, ধ, ন', goal: 14,
+            desc: 'T, Shift+T, E, Shift+E, Shift+B, K, Shift+K, L, Shift+L, B।',
+            items: [
+              { bn: 'ট', keys: ['t'] }, { bn: 'ঠ', keys: ['T'] },
+              { bn: 'ড', keys: ['e'] }, { bn: 'ঢ', keys: ['E'] },
+              { bn: 'ণ', keys: ['B'] }, { bn: 'ত', keys: ['k'] },
+              { bn: 'থ', keys: ['K'] }, { bn: 'দ', keys: ['l'] },
+              { bn: 'ধ', keys: ['L'] }, { bn: 'ন', keys: ['b'] }
+            ]
+          },
+          {
+            id: 7, type: 'শব্দ', title: 'চার্ট ৩ শব্দ অনুশীলন (শুধু ট – ন)', goal: 16,
+            desc: 'শুধুমাত্র ট থেকে ন বর্ণ ব্যবহার করে তৈরি শব্দ।',
+            items: [
+              { bn: 'নত', keys: ['b','k'] }, { bn: 'দত', keys: ['l','k'] },
+              { bn: 'টন', keys: ['t','b'] }, { bn: 'ধন', keys: ['L','b'] },
+              { bn: 'দন', keys: ['l','b'] }, { bn: 'থন', keys: ['K','b'] },
+              { bn: 'নদ', keys: ['b','l'] }, { bn: 'তদ', keys: ['k','l'] }
+            ]
+          },
+          {
+            id: 8, type: 'রিভিউ', title: 'রিভিউ: চার্ট ১ + ২ + ৩ মিলিয়ে শব্দ', goal: 17,
+            desc: 'আগের সব বর্ণ (অ–ঔ, ক–ঞ) ও নতুন ট–ন মিলিয়ে বাস্তব শব্দ।',
+            items: [
+              { bn: 'কত', keys: ['j','k'] }, { bn: 'জট', keys: ['u','t'] },
+              { bn: 'চট', keys: ['y','t'] }, { bn: 'গদ', keys: ['o','l'] },
+              { bn: 'নগ', keys: ['b','o'] }, { bn: 'কদ', keys: ['j','l'] },
+              { bn: 'ইট', keys: ['g','d','t'] }, { bn: 'উট', keys: ['g','s','t'] },
+              { bn: 'ঋণ', keys: ['g','a','B'] }, { bn: 'অট', keys: ['F','t'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm4',
+        title: 'ধাপ ৪: ব্যঞ্জনবর্ণ — প থেকে ষ (চার্ট ৪)',
+        desc: 'চতুর্থ ছবির ক্রম: প–ষ বর্ণ শিখে নতুন শব্দ ও আগের তিন চার্টের রিভিউ।',
+        color: 'emerald',
+        lessons: [
+          {
+            id: 9, type: 'শেখা', title: 'চার্ট ৪: প, ফ, ব, ভ, ম, য, র, ল, শ, ষ', goal: 15,
+            desc: 'R, Shift+R, H, Shift+H, M, W, V, Shift+V, Shift+M, Shift+N।',
+            items: [
+              { bn: 'প', keys: ['r'] }, { bn: 'ফ', keys: ['R'] },
+              { bn: 'ব', keys: ['h'] }, { bn: 'ভ', keys: ['H'] },
+              { bn: 'ম', keys: ['m'] }, { bn: 'য', keys: ['w'] },
+              { bn: 'র', keys: ['v'] }, { bn: 'ল', keys: ['V'] },
+              { bn: 'শ', keys: ['M'] }, { bn: 'ষ', keys: ['N'] }
+            ]
+          },
+          {
+            id: 10, type: 'শব্দ', title: 'চার্ট ৪ শব্দ অনুশীলন (শুধু প – ষ)', goal: 17,
+            desc: 'শুধুমাত্র প থেকে ষ বর্ণগুলো দিয়ে তৈরি বাংলা শব্দ।',
+            items: [
+              { bn: 'বর', keys: ['h','v'] }, { bn: 'মল', keys: ['m','V'] },
+              { bn: 'ফল', keys: ['R','V'] }, { bn: 'রব', keys: ['v','h'] },
+              { bn: 'বল', keys: ['h','V'] }, { bn: 'পর', keys: ['r','v'] },
+              { bn: 'যম', keys: ['w','m'] }, { bn: 'ভর', keys: ['H','v'] },
+              { bn: 'শব', keys: ['M','h'] }, { bn: 'পব', keys: ['r','h'] }
+            ]
+          },
+          {
+            id: 11, type: 'রিভিউ', title: 'রিভিউ: চার্ট ১–৩ + চার্ট ৪ (বাস্তব শব্দ)', goal: 18,
+            desc: 'আগের সব বর্ণ ও নতুন প–ষ বর্ণ একসাথে মিলিয়ে অনুশীলন।',
+            items: [
+              { bn: 'কলম', keys: ['j','V','m'] }, { bn: 'জল', keys: ['u','V'] },
+              { bn: 'মন', keys: ['m','b'] }, { bn: 'বন', keys: ['h','b'] },
+              { bn: 'ঘর', keys: ['O','v'] }, { bn: 'পথ', keys: ['r','K'] },
+              { bn: 'রথ', keys: ['v','K'] }, { bn: 'বক', keys: ['h','j'] },
+              { bn: 'নল', keys: ['b','V'] }, { bn: 'ঈগল', keys: ['g','D','o','V'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm5',
+        title: 'ধাপ ৫: ব্যঞ্জনবর্ণ — স থেকে ঁ (চার্ট ৫)',
+        desc: 'পঞ্চম ছবির ক্রম: শেষ বর্ণমালা চার্ট শিখে সম্পূর্ণ বর্ণমালার রিভিউ করুন।',
+        color: 'cyan',
+        lessons: [
+          {
+            id: 12, type: 'শেখা', title: 'চার্ট ৫: স, হ, ড়, ঢ়, য়, ৎ, ং, ঃ, ঁ', goal: 15,
+            desc: 'N, I, P, Shift+P, Shift+W, \\, Shift+Q, Shift+\\, Shift+7।',
+            items: [
+              { bn: 'স', keys: ['n'] }, { bn: 'হ', keys: ['i'] },
+              { bn: 'ড়', keys: ['p'] }, { bn: 'ঢ়', keys: ['P'] },
+              { bn: 'য়', keys: ['W'] }, { bn: 'ৎ', keys: ['\\'] },
+              { bn: 'ং', keys: ['Q'] }, { bn: 'ঃ', keys: ['|'] },
+              { bn: 'ঁ', keys: ['&'] }
+            ]
+          },
+          {
+            id: 13, type: 'শব্দ', title: 'চার্ট ৫ শব্দ অনুশীলন (শুধু স – ঁ)', goal: 16,
+            desc: 'শুধুমাত্র স থেকে ঁ বর্ণ ও চিহ্নের অনুশীলন।',
+            items: [
+              { bn: 'সহ', keys: ['n','i'] }, { bn: 'হস', keys: ['i','n'] },
+              { bn: 'সয়', keys: ['n','W'] }, { bn: 'হয়', keys: ['i','W'] },
+              { bn: 'সৎ', keys: ['n','\\'] }, { bn: 'হড়', keys: ['i','p'] },
+              { bn: 'সড়', keys: ['n','p'] }, { bn: 'হং', keys: ['i','Q'] }
+            ]
+          },
+          {
+            id: 14, type: 'রিভিউ', title: 'পূর্ণ বর্ণমালা রিভিউ (চার্ট ১–৫ একসাথে)', goal: 19,
+            desc: 'অ থেকে ঁ পর্যন্ত সবগুলো চার্টের সমন্বিত বাংলা শব্দ।',
+            items: [
+              { bn: 'সব', keys: ['n','h'] }, { bn: 'রস', keys: ['v','n'] },
+              { bn: 'সময়', keys: ['n','m','W'] }, { bn: 'বয়', keys: ['h','W'] },
+              { bn: 'সহজ', keys: ['n','i','u'] }, { bn: 'কলস', keys: ['j','V','n'] },
+              { bn: 'নড়', keys: ['b','p'] }, { bn: 'অহং', keys: ['F','i','Q'] },
+              { bn: 'হল', keys: ['i','V'] }, { bn: 'ওজন', keys: ['x','u','b'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm6',
+        title: 'ধাপ ৬: যুক্তবর্ণ চার্ট ৬ – ১২ (ক্রমানুসারে)',
+        desc: 'আপনার পাঠানো যুক্তবর্ণের ৭টি ছবির প্রতিটি ক্রমানুসারে শেখা ও রিভিউ শব্দ।',
+        color: 'amber',
+        lessons: [
+          {
+            id: 15, type: 'শেখা', title: 'চার্ট ৬: ক্ত, ক্ষ, হ্ম, ক্ষ্ম, জ্ঞ, ঞ্জ, ঞ্চ, ব্ব, ল্ল, ত্ত', goal: 16,
+            desc: 'প্রথম যুক্তবর্ণ ছবির ১০টি যুক্তবর্ণ অনুশীলন করুন।',
+            items: [
+              { bn: 'ক্ত', keys: ['j','g','k'] }, { bn: 'ক্ষ', keys: ['j','g','N'] },
+              { bn: 'হ্ম', keys: ['i','g','m'] }, { bn: 'ক্ষ্ম', keys: ['j','g','N','g','m'] },
+              { bn: 'জ্ঞ', keys: ['u','g','I'] }, { bn: 'ঞ্জ', keys: ['I','g','u'] },
+              { bn: 'ঞ্চ', keys: ['I','g','y'] }, { bn: 'ব্ব', keys: ['h','g','h'] },
+              { bn: 'ল্ল', keys: ['V','g','V'] }, { bn: 'ত্ত', keys: ['k','g','k'] }
+            ]
+          },
+          {
+            id: 16, type: 'শব্দ', title: 'চার্ট ৬ শব্দ ও আগের বর্ণের রিভিউ', goal: 18,
+            desc: 'রক্ত, শক্ত, বক্ষ, যজ্ঞ, মঞ্চ, গঞ্জ সহ আগের সব বর্ণের রিভিউ।',
+            items: [
+              { bn: 'রক্ত', keys: ['v','j','g','k'] }, { bn: 'শক্ত', keys: ['M','j','g','k'] },
+              { bn: 'বক্ষ', keys: ['h','j','g','N'] }, { bn: 'যজ্ঞ', keys: ['w','u','g','I'] },
+              { bn: 'মঞ্চ', keys: ['m','I','g','y'] }, { bn: 'গঞ্জ', keys: ['o','I','g','u'] },
+              { bn: 'ভক্ত', keys: ['H','j','g','k'] }, { bn: 'কক্ষ', keys: ['j','j','g','N'] }
+            ]
+          },
+          {
+            id: 17, type: 'শেখা', title: 'চার্ট ৭: ত্র, হৃ, ক্র, ন্ত্র, দ্ধ, দ্ভ, ক্স, ক্ম, ক্ল, ঙ্গ', goal: 16,
+            desc: 'দ্বিতীয় যুক্তবর্ণ ছবির ১০টি যুক্তবর্ণের অনুশীলন।',
+            items: [
+              { bn: 'ত্র', keys: ['k','z'] }, { bn: 'হৃ', keys: ['i','a'] },
+              { bn: 'ক্র', keys: ['j','z'] }, { bn: 'ন্ত্র', keys: ['b','g','k','z'] },
+              { bn: 'দ্ধ', keys: ['l','g','L'] }, { bn: 'দ্ভ', keys: ['l','g','H'] },
+              { bn: 'ক্স', keys: ['j','g','n'] }, { bn: 'ক্ম', keys: ['j','g','m'] },
+              { bn: 'ক্ল', keys: ['j','g','V'] }, { bn: 'ঙ্গ', keys: ['q','g','o'] }
+            ]
+          },
+          {
+            id: 18, type: 'রিভিউ', title: 'চার্ট ৭ শব্দ + চার্ট ৬ রিভিউ', goal: 19,
+            desc: 'পত্র, ক্রম, মন্ত্র, বদ্ধ, অঙ্গ এবং চার্ট ৬-এর রক্ত/শক্ত রিভিউ।',
+            items: [
+              { bn: 'পত্র', keys: ['r','k','z'] }, { bn: 'ক্রম', keys: ['j','z','m'] },
+              { bn: 'মন্ত্র', keys: ['m','b','g','k','z'] }, { bn: 'বদ্ধ', keys: ['h','l','g','L'] },
+              { bn: 'অঙ্গ', keys: ['F','q','g','o'] }, { bn: 'বক্স', keys: ['h','j','g','n'] },
+              { bn: 'রক্ত', keys: ['v','j','g','k'] }, { bn: 'হৃদয়', keys: ['i','a','l','W'] }
+            ]
+          },
+          {
+            id: 19, type: 'শেখা', title: 'চার্ট ৮: চ্ছ, ক্ক, গ্ধ, গ্ম, গ্র, গ্ল, গ্রু, ঙ্ক, ঙ্খ, জ্জ', goal: 16,
+            desc: 'তৃতীয় যুক্তবর্ণ ছবির ১০টি যুক্তবর্ণ।',
+            items: [
+              { bn: 'চ্ছ', keys: ['y','g','Y'] }, { bn: 'ক্ক', keys: ['j','g','j'] },
+              { bn: 'গ্ধ', keys: ['o','g','L'] }, { bn: 'গ্ম', keys: ['o','g','m'] },
+              { bn: 'গ্র', keys: ['o','z'] }, { bn: 'গ্ল', keys: ['o','g','V'] },
+              { bn: 'গ্রু', keys: ['o','z','s'] }, { bn: 'ঙ্ক', keys: ['q','g','j'] },
+              { bn: 'ঙ্খ', keys: ['q','g','J'] }, { bn: 'জ্জ', keys: ['u','g','u'] }
+            ]
+          },
+          {
+            id: 20, type: 'রিভিউ', title: 'চার্ট ৮ শব্দ + আগের চার্ট রিভিউ', goal: 20,
+            desc: 'দগ্ধ, অঙ্ক, শঙ্খ, গ্র, জ্জ সহ চার্ট ৬ ও ৭-এর রিভিউ।',
+            items: [
+              { bn: 'দগ্ধ', keys: ['l','o','g','L'] }, { bn: 'অঙ্ক', keys: ['F','q','g','j'] },
+              { bn: 'শঙ্খ', keys: ['M','q','g','J'] }, { bn: 'চ্ছ', keys: ['y','g','Y'] },
+              { bn: 'যুগ্ম', keys: ['w','s','o','g','m'] }, { bn: 'লজ্জ', keys: ['V','u','g','u'] },
+              { bn: 'পত্র', keys: ['r','k','z'] }, { bn: 'বক্ষ', keys: ['h','j','g','N'] }
+            ]
+          },
+          {
+            id: 21, type: 'শেখা', title: 'চার্ট ৯: দ্ম, ট্ট, ণ্ঠ, ত্থ, ত্ত্ব, র্ম, দ্ব, ত্ম, ত্রু', goal: 17,
+            desc: 'চতুর্থ যুক্তবর্ণ ছবির সবগুলো যুক্তবর্ণ (দ্ম থেকে ত্রু)।',
+            items: [
+              { bn: 'দ্ম', keys: ['l','g','m'] }, { bn: 'ট্ট', keys: ['t','g','t'] },
+              { bn: 'ণ্ঠ', keys: ['B','g','T'] }, { bn: 'ত্থ', keys: ['k','g','K'] },
+              { bn: 'ত্ত্ব', keys: ['k','g','k','g','h'] }, { bn: 'র্ম', keys: ['m','A'] },
+              { bn: 'দ্ব', keys: ['l','g','h'] }, { bn: 'ত্ম', keys: ['k','g','m'] },
+              { bn: 'ত্রু', keys: ['k','z','s'] }
+            ]
+          },
+          {
+            id: 22, type: 'রিভিউ', title: 'চার্ট ৯ শব্দ + আগের চার্ট রিভিউ', goal: 20,
+            desc: 'পদ্ম, কণ্ঠ, কর্ম, ধর্ম, তত্ত্ব এবং আগের যুক্তবর্ণ শব্দ।',
+            items: [
+              { bn: 'পদ্ম', keys: ['r','l','g','m'] }, { bn: 'কণ্ঠ', keys: ['j','B','g','T'] },
+              { bn: 'কর্ম', keys: ['j','m','A'] }, { bn: 'ধর্ম', keys: ['L','m','A'] },
+              { bn: 'তত্ত্ব', keys: ['k','k','g','k','g','h'] }, { bn: 'ত্রু', keys: ['k','z','s'] },
+              { bn: 'অঙ্ক', keys: ['F','q','g','j'] }, { bn: 'রক্ত', keys: ['v','j','g','k'] }
+            ]
+          },
+          {
+            id: 23, type: 'শেখা', title: 'চার্ট ১০: দ্রু, ধ্রু, ন্থ, ন্ব, ন্ম, ন্ট্রা, ন্ত্র, ন্দ্র, ন্ধ, ব্ধ', goal: 17,
+            desc: 'পঞ্চম যুক্তবর্ণ ছবির সবগুলো যুক্তবর্ণ।',
+            items: [
+              { bn: 'দ্রু', keys: ['l','z','s'] }, { bn: 'ধ্রু', keys: ['L','z','s'] },
+              { bn: 'ন্থ', keys: ['b','g','K'] }, { bn: 'ন্ব', keys: ['b','g','h'] },
+              { bn: 'ন্ম', keys: ['b','g','m'] }, { bn: 'ন্ট্রা', keys: ['b','g','t','z','f'] },
+              { bn: 'ন্ত্র', keys: ['b','g','k','z'] }, { bn: 'ন্দ্র', keys: ['b','g','l','z'] },
+              { bn: 'ন্ধ', keys: ['b','g','L'] }, { bn: 'ব্ধ', keys: ['h','g','L'] }
+            ]
+          },
+          {
+            id: 24, type: 'রিভিউ', title: 'চার্ট ১০ শব্দ + আগের চার্ট রিভিউ', goal: 21,
+            desc: 'জন্ম, চন্দ্র, বন্ধু, স্তব্ধ, গ্রন্থ সহ আগের রিভিউ।',
+            items: [
+              { bn: 'জন্ম', keys: ['u','b','g','m'] }, { bn: 'চন্দ্র', keys: ['y','b','g','l','z'] },
+              { bn: 'বন্ধু', keys: ['h','b','g','L','s'] }, { bn: 'স্তব্ধ', keys: ['n','g','k','h','g','L'] },
+              { bn: 'গ্রন্থ', keys: ['o','z','b','g','K'] }, { bn: 'দ্রুত', keys: ['l','z','s','k'] },
+              { bn: 'পদ্ম', keys: ['r','l','g','m'] }, { bn: 'কর্ম', keys: ['j','m','A'] }
+            ]
+          },
+          {
+            id: 25, type: 'শেখা', title: 'চার্ট ১১: ভ্র, ভ্রূ, ম্ন, ল্কা, শ্ম, ষ্ক, ষ্ঠ, ষ্প, ষ্ফ, ষ্ট্র', goal: 18,
+            desc: 'ষষ্ঠ যুক্তবর্ণ ছবির ১০টি যুক্তবর্ণ অনুশীলন।',
+            items: [
+              { bn: 'ভ্র', keys: ['H','z'] }, { bn: 'ভ্রূ', keys: ['H','z','S'] },
+              { bn: 'ম্ন', keys: ['m','g','b'] }, { bn: 'ল্কা', keys: ['V','g','j','f'] },
+              { bn: 'শ্ম', keys: ['M','g','m'] }, { bn: 'ষ্ক', keys: ['N','g','j'] },
+              { bn: 'ষ্ঠ', keys: ['N','g','T'] }, { bn: 'ষ্প', keys: ['N','g','r'] },
+              { bn: 'ষ্ফ', keys: ['N','g','R'] }, { bn: 'ষ্ট্র', keys: ['N','g','t','z'] }
+            ]
+          },
+          {
+            id: 26, type: 'রিভিউ', title: 'চার্ট ১১ শব্দ + আগের চার্ট রিভিউ', goal: 22,
+            desc: 'পুষ্প, রাষ্ট্র, ভ্রূ, শ্ম, ষ্ক ও আগের যুক্তবর্ণের শব্দ।',
+            items: [
+              { bn: 'পুষ্প', keys: ['r','s','N','g','r'] }, { bn: 'রাষ্ট্র', keys: ['v','f','N','g','t','z'] },
+              { bn: 'ভ্র', keys: ['H','z'] }, { bn: 'ল্কা', keys: ['V','g','j','f'] },
+              { bn: 'শ্ম', keys: ['M','g','m'] }, { bn: 'ষ্ঠ', keys: ['N','g','T'] },
+              { bn: 'চন্দ্র', keys: ['y','b','g','l','z'] }, { bn: 'জন্ম', keys: ['u','b','g','m'] }
+            ]
+          },
+          {
+            id: 27, type: 'শেখা', title: 'চার্ট ১২: ষ্ণ, ষ্ম, স্থ, স্ত্র, স্ক্র, হ্ন, স্ফ, চ্ছ্ব, হ্ব, শ্ব, ঞ্ছ', goal: 18,
+            desc: 'সপ্তম যুক্তবর্ণ ছবির সবগুলো যুক্তবর্ণ।',
+            items: [
+              { bn: 'ষ্ণ', keys: ['N','g','B'] }, { bn: 'ষ্ম', keys: ['N','g','m'] },
+              { bn: 'স্থ', keys: ['n','g','K'] }, { bn: 'স্ত্র', keys: ['n','g','k','z'] },
+              { bn: 'স্ক্র', keys: ['n','g','j','z'] }, { bn: 'হ্ন', keys: ['i','g','b'] },
+              { bn: 'স্ফ', keys: ['n','g','R'] }, { bn: 'চ্ছ্ব', keys: ['y','g','Y','g','h'] },
+              { bn: 'হ্ব', keys: ['i','g','h'] }, { bn: 'শ্ব', keys: ['M','g','h'] },
+              { bn: 'ঞ্ছ', keys: ['I','g','Y'] }
+            ]
+          },
+          {
+            id: 28, type: 'রিভিউ', title: 'চার্ট ১২ শব্দ + সব যুক্তবর্ণ রিভিউ', goal: 24,
+            desc: 'সবগুলো যুক্তবর্ণ চার্ট মিলিয়ে বাস্তব শব্দ অনুশীলন।',
+            items: [
+              { bn: 'উষ্ণ', keys: ['g','s','N','g','B'] }, { bn: 'স্ত্রী', keys: ['n','g','k','z','D'] },
+              { bn: 'বিশ্ব', keys: ['d','h','M','g','h'] }, { bn: 'চিহ্ন', keys: ['d','y','i','g','b'] },
+              { bn: 'রাষ্ট্র', keys: ['v','f','N','g','t','z'] }, { bn: 'পুষ্প', keys: ['r','s','N','g','r'] },
+              { bn: 'বিজ্ঞান', keys: ['d','h','u','g','I','f','b'] }, { bn: 'বন্ধু', keys: ['h','b','g','L','s'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm7',
+        title: 'ধাপ ৭: কার, ফলা ও চূড়ান্ত বাক্য (চার্ট ১৩)',
+        desc: 'শেষ ছবির কার-ফলা চিহ্ন অনুশীলন এবং সবগুলো চার্ট মিলিয়ে পূর্ণাঙ্গ বাক্য।',
+        color: 'rose',
+        lessons: [
+          {
+            id: 29, type: 'শেখা', title: 'চার্ট ১৩: া, কি, ী, ু, ূ, ৃ, র্ম, কে, কৈ, ো, ৌ, ।, ্, ক্য, ট্র', goal: 22,
+            desc: 'আপনার শেষ ছবির সব কার, ফলা ও বিরাম চিহ্নের ক্রমানুসারী অনুশীলন।',
+            items: [
+              { bn: 'কা', keys: ['j','f'] }, { bn: 'কি', keys: ['d','j'] },
+              { bn: 'কী', keys: ['j','D'] }, { bn: 'কু', keys: ['j','s'] },
+              { bn: 'কূ', keys: ['j','S'] }, { bn: 'কৃ', keys: ['j','a'] },
+              { bn: 'র্ম', keys: ['m','A'] }, { bn: 'কে', keys: ['c','j'] },
+              { bn: 'কৈ', keys: ['C','j'] }, { bn: 'কো', keys: ['c','j','f'] },
+              { bn: 'কৌ', keys: ['c','j','X'] }, { bn: '।', keys: ['G'] },
+              { bn: 'ক্য', keys: ['j','Z'] }, { bn: 'ট্র', keys: ['t','z'] }
+            ]
+          },
+          {
+            id: 30, type: 'রিভিউ', title: 'ফাইনাল স্পিড টেস্ট: সব চার্ট একসাথে (৩৫ WPM)', goal: 35,
+            desc: 'চার্ট ১ থেকে ১৩ — সবগুলো শিখে পূর্ণাঙ্গ বাংলা বাক্য টাইপ করুন।',
+            items: [
+              { bn: 'আমি', keys: ['g','f','d','m'] }, { bn: 'বাংলায়', keys: ['h','f','Q','V','f','W'] },
+              { bn: 'লিখি।', keys: ['d','V','d','J','G'] }, { bn: 'আমাদের', keys: ['g','f','m','f','c','l','v'] },
+              { bn: 'সোনার', keys: ['c','n','f','b','f','v'] }, { bn: 'বাংলাদেশ।', keys: ['h','f','Q','V','f','c','l','M','G'] },
+              { bn: 'বিজ্ঞান', keys: ['d','h','u','g','I','f','b'] }, { bn: 'ধৈর্য', keys: ['C','L','w','A'] },
+              { bn: 'ও', keys: ['x'] }, { bn: 'অনুশীলন।', keys: ['F','b','s','M','D','V','b','G'] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2B. VERIFIED HIGH-FREQUENCY BANGLA PRO WORD BANK (Lessons 31 - 100)
+    // =========================================================================
+    const PRO_WORDS = [
+      { bn: 'আমি', keys: ['g','f','d','m'] }, { bn: 'আমরা', keys: ['g','f','m','v','f'] },
+      { bn: 'আমার', keys: ['g','f','m','f','v'] }, { bn: 'আমাদের', keys: ['g','f','m','f','c','l','v'] },
+      { bn: 'তুমি', keys: ['k','s','d','m'] }, { bn: 'তোমার', keys: ['c','k','f','m','f','v'] },
+      { bn: 'আপনি', keys: ['g','f','r','d','b'] }, { bn: 'আপনার', keys: ['g','f','r','b','f','v'] },
+      { bn: 'করে', keys: ['j','c','v'] }, { bn: 'করা', keys: ['j','v','f'] },
+      { bn: 'করতে', keys: ['j','v','c','k'] }, { bn: 'করুন', keys: ['j','v','s','b'] },
+      { bn: 'বলে', keys: ['h','c','V'] }, { bn: 'বলা', keys: ['h','V','f'] },
+      { bn: 'হয়', keys: ['i','W'] }, { bn: 'হবে', keys: ['i','c','h'] },
+      { bn: 'হলো', keys: ['i','c','V','f'] }, { bn: 'থেকে', keys: ['c','K','c','j'] },
+      { bn: 'নিয়ে', keys: ['d','b','c','W'] }, { bn: 'দিয়ে', keys: ['d','l','c','W'] },
+      { bn: 'কিন্তু', keys: ['d','j','b','g','k','s'] }, { bn: 'এবং', keys: ['g','c','h','Q'] },
+      { bn: 'অথবা', keys: ['F','K','h','f'] }, { bn: 'যখন', keys: ['w','J','b'] },
+      { bn: 'তখন', keys: ['k','J','b'] }, { bn: 'এখন', keys: ['g','c','J','b'] },
+      { bn: 'সবাই', keys: ['n','h','f','g','d'] }, { bn: 'সবকিছু', keys: ['n','h','d','j','Y','s'] },
+      { bn: 'ভালো', keys: ['H','f','c','V','f'] }, { bn: 'খারাপ', keys: ['J','f','v','f','r'] },
+      { bn: 'বড়', keys: ['h','p'] }, { bn: 'ছোট', keys: ['c','Y','f','t'] },
+      { bn: 'নতুন', keys: ['b','k','s','b'] }, { bn: 'পুরাতন', keys: ['r','s','v','f','k','b'] },
+      { bn: 'দিন', keys: ['d','l','b'] }, { bn: 'রাত', keys: ['v','f','k'] },
+      { bn: 'সকাল', keys: ['n','j','f','V'] }, { bn: 'বিকাল', keys: ['d','h','j','f','V'] },
+      { bn: 'সময়', keys: ['n','m','W'] }, { bn: 'কাজ', keys: ['j','f','u'] },
+      { bn: 'মানুষ', keys: ['m','f','b','s','N'] }, { bn: 'জীবন', keys: ['u','D','h','b'] },
+      { bn: 'দেশ', keys: ['c','l','M'] }, { bn: 'বাংলা', keys: ['h','f','Q','V','f'] },
+      { bn: 'বাংলাদেশ', keys: ['h','f','Q','V','f','c','l','M'] }, { bn: 'ঢাকা', keys: ['E','f','j','f'] },
+      { bn: 'নদী', keys: ['b','l','D'] }, { bn: 'মাটি', keys: ['m','f','d','t'] },
+      { bn: 'আকাশ', keys: ['g','f','j','f','M'] }, { bn: 'বাতাস', keys: ['h','f','k','f','n'] },
+      { bn: 'পানি', keys: ['r','f','d','b'] }, { bn: 'আলো', keys: ['g','f','c','V','f'] },
+      { bn: 'ঘর', keys: ['O','v'] }, { bn: 'বাড়ি', keys: ['h','f','d','p'] },
+      { bn: 'পরিবার', keys: ['r','d','v','h','f','v'] }, { bn: 'বন্ধু', keys: ['h','b','g','L','s'] },
+      { bn: 'মা', keys: ['m','f'] }, { bn: 'বাবা', keys: ['h','f','h','f'] },
+      { bn: 'ভাই', keys: ['H','f','g','d'] }, { bn: 'বোন', keys: ['c','h','f','b'] },
+      { bn: 'স্কুল', keys: ['n','g','j','s','V'] }, { bn: 'কলেজ', keys: ['j','c','V','u'] },
+      { bn: 'শিক্ষা', keys: ['d','M','j','g','N','f'] }, { bn: 'শিক্ষক', keys: ['d','M','j','g','N','j'] },
+      { bn: 'ছাত্র', keys: ['Y','f','k','z'] }, { bn: 'বই', keys: ['h','g','d'] },
+      { bn: 'খাতা', keys: ['J','f','k','f'] }, { bn: 'কলম', keys: ['j','V','m'] },
+      { bn: 'পরীক্ষা', keys: ['r','v','D','j','g','N','f'] }, { bn: 'ফলাফল', keys: ['R','V','f','R','V'] },
+      { bn: 'অফিস', keys: ['F','d','R','n'] }, { bn: 'বাজার', keys: ['h','f','u','f','v'] },
+      { bn: 'রাস্তা', keys: ['v','f','n','g','k','f'] }, { bn: 'গাড়ি', keys: ['o','f','d','p'] },
+      { bn: 'খবর', keys: ['J','h','v'] }, { bn: 'সংবাদ', keys: ['n','Q','h','f','l'] },
+      { bn: 'কম্পিউটার', keys: ['j','m','g','r','d','W','s','t','f','v'] }, { bn: 'ইন্টারনেট', keys: ['g','d','b','g','t','f','v','c','b','t'] },
+      { bn: 'টাইপিং', keys: ['t','f','g','d','d','r','Q'] }, { bn: 'কিবোর্ড', keys: ['d','j','c','h','f','e','A'] },
+      { bn: 'দ্রুত', keys: ['l','z','s','k'] }, { bn: 'সুন্দর', keys: ['n','s','b','g','l','v'] },
+      { bn: 'সফল', keys: ['n','R','V'] }, { bn: 'চেষ্টা', keys: ['c','y','N','g','t','f'] },
+      { bn: 'প্রতিদিন', keys: ['r','z','d','k','d','l','b'] }, { bn: 'অভ্যাস', keys: ['F','H','Z','f','n'] },
+      { bn: 'অনুশীলন', keys: ['F','b','s','M','D','V','b'] }, { bn: 'দক্ষ', keys: ['l','j','g','N'] },
+      { bn: 'বিজ্ঞান', keys: ['d','h','u','g','I','f','b'] }, { bn: 'রাষ্ট্র', keys: ['v','f','N','g','t','z'] },
+      { bn: 'স্ত্রী', keys: ['n','g','k','z','D'] }, { bn: 'স্বাস্থ্য', keys: ['n','g','h','f','n','g','K','Z'] },
+      { bn: 'সমস্যা', keys: ['n','m','n','g','n','Z','f'] }, { bn: 'সমাধান', keys: ['n','m','f','L','f','b'] },
+      { bn: 'উন্নয়ন', keys: ['g','s','b','g','b','W','b'] }, { bn: 'ভবিষ্যৎ', keys: ['H','d','h','N','Z','\\'] },
+      { bn: 'কর্ম', keys: ['j','m','A'] }, { bn: 'ধর্ম', keys: ['L','m','A'] },
+      { bn: 'জন্ম', keys: ['u','b','g','m'] }, { bn: 'চন্দ্র', keys: ['y','b','g','l','z'] },
+      { bn: 'গ্রাম', keys: ['o','z','f','m'] }, { bn: 'শহর', keys: ['M','i','v'] },
+      { bn: 'শান্তি', keys: ['M','f','b','g','d','k'] }, { bn: 'সত্য', keys: ['n','k','Z'] },
+      { bn: 'বিশ্ব', keys: ['d','h','M','g','h'] }, { bn: 'ইতিহাস', keys: ['g','d','d','k','i','f','n'] }
+    ];
+
+    const PRO_SENTENCES = [
+      [{ bn: 'আমি', keys: ['g','f','d','m'] }, { bn: 'প্রতিদিন', keys: ['r','z','d','k','d','l','b'] }, { bn: 'বাংলা', keys: ['h','f','Q','V','f'] }, { bn: 'টাইপ', keys: ['t','f','g','d','r'] }, { bn: 'করি।', keys: ['j','d','v','G'] }],
+      [{ bn: 'আমাদের', keys: ['g','f','m','f','c','l','v'] }, { bn: 'দেশ', keys: ['c','l','M'] }, { bn: 'অনেক', keys: ['F','c','b','j'] }, { bn: 'সুন্দর।', keys: ['n','s','b','g','l','v','G'] }],
+      [{ bn: 'শিক্ষা', keys: ['d','M','j','g','N','f'] }, { bn: 'জাতির', keys: ['u','f','d','k','v'] }, { bn: 'মেরুদণ্ড।', keys: ['c','m','v','s','l','B','g','e','G'] }],
+      [{ bn: 'সময়', keys: ['n','m','W'] }, { bn: 'এবং', keys: ['g','c','h','Q'] }, { bn: 'স্রোত', keys: ['n','z','c','f','k'] }, { bn: 'কারো', keys: ['j','f','c','v','f'] }, { bn: 'জন্য', keys: ['u','b','Z'] }, { bn: 'অপেক্ষা', keys: ['F','c','r','j','g','N','f'] }, { bn: 'করে', keys: ['j','c','v'] }, { bn: 'না।', keys: ['b','f','G'] }],
+      [{ bn: 'নিয়মিত', keys: ['d','b','W','d','m','k'] }, { bn: 'অনুশীলন', keys: ['F','b','s','M','D','V','b'] }, { bn: 'মানুষকে', keys: ['m','f','b','s','N','c','j'] }, { bn: 'দক্ষ', keys: ['l','j','g','N'] }, { bn: 'করে', keys: ['j','c','v'] }, { bn: 'তোলে।', keys: ['c','k','f','c','V','G'] }]
+    ];
+
+    function pickSlice(arr, start, count) {
+      const out = [];
+      for (let i = 0; i < count; i++) out.push(arr[(start + i) % arr.length]);
+      return out;
+    }
+
+    // Module 8: L31 - L45 (15 High-frequency letter & kar drills)
+    const m8Topics = [
+      'া-কার (F) দ্রুত অনুশীলন', 'ি-কার (D) দ্রুত অনুশীলন', 'ী-কার ও ু-কার স্পিড ড্রিল',
+      'ে-কার (C) ও ও-কার অনুশীলন', 'ক, খ, গ, ঘ বহুল ব্যবহৃত শব্দ', 'ত, থ, দ, ধ ও ন স্পিড ড্রিল',
+      'ব, ভ, ম ও প বহুল ব্যবহৃত শব্দ', 'র, ল, স, শ ও ষ ড্রিল', 'হ, ড, য ও য় বহুল ব্যবহৃত শব্দ',
+      'ফলা (র-ফলা ও য-ফলা) ড্রিল', 'রেফ (Shift+A) স্পিড অনুশীলন', 'হসন্ত (G) দিয়ে যুক্ত শব্দ',
+      'সাধারণ সর্বনাম ও ক্রিয়াপদ', 'সংযোগ শব্দ (এবং, কিন্তু, অথবা)', 'বহুল ব্যবহৃত বর্ণ মেগা রিভিউ'
+    ];
+    MODULES.push({
+      id: 'm8',
+      title: 'ধাপ ৮: বহুল ব্যবহৃত বর্ণ ও কার-ফলা ড্রিল (L31–L45)',
+      desc: 'বাংলা ভাষায় সবচেয়ে বেশি ব্যবহৃত বর্ণ, কার ও শব্দের গতির অনুশীলন।',
+      color: 'teal',
+      lessons: m8Topics.map((t, idx) => ({
+        id: 31 + idx,
+        type: idx % 3 === 0 ? 'শেখা' : idx % 3 === 1 ? 'শব্দ' : 'রিভিউ',
+        title: t,
+        goal: 20 + Math.floor(idx * 0.8),
+        desc: 'উচ্চ-গতির বাংলা বর্ণ ও কার-চিহ্ন অনুশীলন (আঙুল না সরিয়ে টাইপ করুন)।',
+        items: pickSlice(PRO_WORDS, idx * 4, 8)
+      }))
+    });
+
+    // Module 9: L46 - L65 (20 Daily-use Bangla Words Mastery)
+    const m9Topics = [
+      'দৈনন্দিন কথোপকথন শব্দ ১', 'দৈনন্দিন কথোপকথন শব্দ ২', 'পরিবার ও সম্পর্ক',
+      'সময়, দিন ও রাত', 'স্কুল ও কলেজ শব্দাবলি', 'শিক্ষা ও পরীক্ষা',
+      'প্রকৃতি ও পরিবেশ', 'বাংলাদেশ ও ভূগোল', 'ঘর ও দৈনন্দিন জীবন',
+      'অফিস ও কর্মক্ষেত্র', 'বাজার ও কেনাকাটা', 'যাতায়াত ও রাস্তা',
+      'সংবাদ ও গণমাধ্যম', 'প্রযুক্তি ও কম্পিউটার', 'ইন্টারনেট ও টাইপিং',
+      'সুস্থতা ও জীবনযাপন', 'সাফল্য ও অনুশীলন', 'ইতিহাস ও সমাজ',
+      'দৈনন্দিন শব্দ রিভিউ ১', 'দৈনন্দিন শব্দ মেগা রিভিউ ২'
+    ];
+    MODULES.push({
+      id: 'm9',
+      title: 'ধাপ ৯: বহুল ব্যবহৃত বাংলা শব্দ মাস্টারি (L46–L65)',
+      desc: 'প্রতিদিনের বাংলা লেখায় ৯০% সময় ব্যবহৃত শব্দগুলোর পূর্ণাঙ্গ অনুশীলন।',
+      color: 'indigo',
+      lessons: m9Topics.map((t, idx) => ({
+        id: 46 + idx,
+        type: idx % 4 === 3 ? 'রিভিউ' : 'শব্দ',
+        title: t,
+        goal: 24 + Math.floor(idx * 0.6),
+        desc: 'প্রতিদিনের সবচেয়ে বেশি ব্যবহৃত বাংলা শব্দ দ্রুত টাইপ করুন।',
+        items: pickSlice(PRO_WORDS, 12 + idx * 5, 10)
+      }))
+    });
+
+    // Module 10: L66 - L85 (20 Pro Juktakkhor & Official Words)
+    const juktBank = PRO_WORDS.filter(w => w.keys.includes('g') || w.keys.includes('z') || w.keys.includes('Z') || w.keys.includes('A'));
+    MODULES.push({
+      id: 'm10',
+      title: 'ধাপ ১০: প্রো যুক্তবর্ণ ও অফিসিয়াল শব্দ (L66–L85)',
+      desc: 'সরকারি অফিস, আবেদন, সংবাদপত্র ও প্রফেশনাল ডকুমেন্টের কঠিন শব্দ ড্রিল।',
+      color: 'amber',
+      lessons: Array.from({ length: 20 }, (_, idx) => ({
+        id: 66 + idx,
+        type: idx % 3 === 2 ? 'রিভিউ' : 'শব্দ',
+        title: `প্রো যুক্তবর্ণ ও অফিসিয়াল ড্রিল ${idx + 1}`,
+        goal: 28 + Math.floor(idx * 0.7),
+        desc: 'ভুল না করে জটিল যুক্তবর্ণ ও অফিসিয়াল শব্দগুলো দ্রুত লিখুন।',
+        items: pickSlice(juktBank, idx * 3, 10)
+      }))
+    });
+
+    // Module 11: L86 - L100 (15 Full Sentences & Grand Pro Speed Test)
+    MODULES.push({
+      id: 'm11',
+      title: 'ধাপ ১১: পূর্ণাঙ্গ বাক্য ও প্রো স্পিড চ্যালেঞ্জ (L86–L100)',
+      desc: '৩০ WPM থেকে ৫০ WPM পর্যন্ত ধাপে ধাপে আপনাকে বিজয় প্রো করে তুলবে।',
+      color: 'rose',
+      lessons: Array.from({ length: 15 }, (_, idx) => {
+        const isFinal = idx === 14;
+        return {
+          id: 86 + idx,
+          type: 'রিভিউ',
+          title: isFinal ? 'গ্র্যান্ড ফাইনাল: বিজয় প্রো সার্টিফিকেশন টেস্ট' : `স্পিড বাক্য চ্যালেঞ্জ ${idx + 1}`,
+          goal: isFinal ? 50 : 32 + idx,
+          desc: isFinal ? '৫০ WPM ও ৯৬%+ অ্যাকুরেসি অর্জন করলেই আপনি বিজয় প্রো!' : 'পূর্ণাঙ্গ বাংলা বাক্য নির্ভুল ও দ্রুতগতিতে টাইপ করুন।',
+          items: isFinal ? [...PRO_SENTENCES[0], ...PRO_SENTENCES[4]] : PRO_SENTENCES[idx % PRO_SENTENCES.length]
+        };
+      })
+    });
+
+    const ALL_LESSONS = MODULES.flatMap(m => m.lessons);
+
+    // =========================================================================
+    // 3. STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'bijoy_club_progress_v1';
+    let progress = {}; // { [lessonId]: { stars: 0..5, wpm: 0, acc: 0 } }
+    let soundEnabled = true;
+    let showKeyboard = true;
+    let showHands = true;
+    let activeModuleFilter = 'all';
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) progress = JSON.parse(raw) || {};
+    } catch (e) { progress = {}; }
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+    }
+
+    // Active lesson state
+    let currentLesson = null;
+    let itemIdx = 0;
+    let keyIdx = 0;
+    let totalKeysTyped = 0;
+    let correctKeysTyped = 0;
+    let lessonStartTime = null;
+    let timerInterval = null;
+    let lessonFinished = false;
+
+    // Free practice state
+    let practiceBuffer = '';
+    let practicePendingPrefix = ''; // for g+kar vowel or pre-kar visuals
+
+    // =========================================================================
+    // 4. WEB AUDIO SYNTHESIS (CLICK & ERROR BEEP)
+    // =========================================================================
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.045);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now); osc.stop(now + 0.055);
+        } else if (type === 'err') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.linearRampToValueAtTime(120, now + 0.11);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now); osc.stop(now + 0.13);
+        } else if (type === 'win') {
+          [523, 659, 784].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g); g.connect(audioCtx.destination);
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + i * 0.09);
+            g.gain.setValueAtTime(0.08, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
+            o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.26);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. TOAST HELPER
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    // =========================================================================
+    // 6. VIEW SWITCHING
+    // =========================================================================
+    function switchView(name) {
+      ['courses', 'lesson', 'practice', 'chart'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
+      });
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === name;
+        btn.classList.toggle('bg-sky-50', active);
+        btn.classList.toggle('text-sky-700', active);
+        btn.classList.toggle('text-slate-600', !active);
+      });
+      if (name === 'courses') {
+        stopTimer();
+        renderCourses();
+      } else if (name === 'practice') {
+        stopTimer();
+        document.getElementById('practice-output').focus();
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDER COURSES DASHBOARD
+    // =========================================================================
+    function renderCourses() {
+      const container = document.getElementById('modules-container');
+      const colorMap = {
+        sky: 'bg-sky-500', teal: 'bg-teal-500', indigo: 'bg-indigo-500',
+        emerald: 'bg-emerald-500', cyan: 'bg-cyan-500', amber: 'bg-amber-500', rose: 'bg-rose-500'
+      };
+
+      let completedCount = 0;
+      let totalStars = 0;
+      let bestWpm = 0;
+      ALL_LESSONS.forEach(l => {
+        const p = progress[l.id];
+        if (p && p.stars > 0) {
+          completedCount++;
+          totalStars += p.stars;
+          if (p.wpm > bestWpm) bestWpm = p.wpm;
+        }
+      });
+      const pct = Math.round((completedCount / ALL_LESSONS.length) * 100);
+      document.getElementById('stat-completed').textContent = `${completedCount}/${ALL_LESSONS.length}`;
+      document.getElementById('stat-stars').textContent = totalStars;
+      document.getElementById('stat-best-wpm').textContent = bestWpm;
+      document.getElementById('stat-progress-pct').textContent = `${pct}%`;
+      document.getElementById('stat-progress-bar').style.width = `${pct}%`;
+
+      const filteredModules = MODULES.filter(mod => {
+        if (activeModuleFilter === 'all') return true;
+        if (activeModuleFilter === 'basic') return ['m1','m2','m3','m4','m5'].includes(mod.id);
+        if (activeModuleFilter === 'jukt') return ['m6','m7'].includes(mod.id);
+        if (activeModuleFilter === 'freq') return ['m8','m9'].includes(mod.id);
+        if (activeModuleFilter === 'pro') return ['m10','m11'].includes(mod.id);
+        return true;
+      });
+      container.innerHTML = filteredModules.map(mod => {
+        const cards = mod.lessons.map(lesson => {
+          const p = progress[lesson.id] || { stars: 0, wpm: 0, acc: 0 };
+          const starsHtml = Array.from({ length: 5 }, (_, i) =>
+            `<span class="${i < p.stars ? 'text-amber-400' : 'text-slate-200'}">★</span>`
+          ).join('');
+          return `
+            <button data-lesson-id="${lesson.id}" class="lesson-card group text-left bg-white rounded-xl border ${p.stars > 0 ? 'border-emerald-200' : 'border-slate-200'} hover:border-sky-400 hover:shadow-md p-4 transition flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-bold font-en px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-sky-50 group-hover:text-sky-700 transition">L${String(lesson.id).padStart(2, '0')}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${lesson.type === 'শেখা' ? 'bg-sky-50 text-sky-700' : lesson.type === 'শব্দ' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${lesson.type || 'লেসন'}</span>
+                  </div>
+                  <span class="text-[11px] font-en text-slate-400">Goal: ${lesson.goal} WPM</span>
+                </div>
+                <div class="font-bold text-slate-900 text-base leading-snug group-hover:text-sky-700 transition">${lesson.title}</div>
+                <div class="text-xs text-slate-500 mt-1 line-clamp-2">${lesson.desc}</div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                <div class="text-sm tracking-tighter">${starsHtml}</div>
+                <div class="text-[11px] font-en font-semibold ${p.stars > 0 ? 'text-emerald-600' : 'text-sky-600'}">
+                  ${p.stars > 0 ? `${p.wpm} WPM • ${p.acc}%` : 'শুরু করুন →'}
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-6 rounded-full ${colorMap[mod.color] || 'bg-sky-500'}"></span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">${mod.title}</h3>
+                <p class="text-xs text-slate-500">${mod.desc}</p>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${cards}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.lesson-card').forEach(btn => {
+        btn.addEventListener('click', () => startLesson(Number(btn.dataset.lessonId)));
+      });
+    }
+
+    // =========================================================================
+    // 8. VIRTUAL BIJOY KEYBOARD RENDERING
+    // =========================================================================
+    function renderKeyboard() {
+      const kb = document.getElementById('virtual-keyboard');
+      kb.innerHTML = KB_ROWS.map(row => {
+        const keysHtml = row.map(k => {
+          if (k === 'SHIFT_L' || k === 'SHIFT_R') {
+            return `<div data-kb-key="${k}" class="kb-key f-l-pinky flex-[1.7] h-11 sm:h-12 rounded-lg bg-slate-100 border border-slate-300 flex items-center justify-center text-xs font-en font-semibold text-slate-600 shadow-sm">Shift</div>`;
+          }
+          if (k === ' ') {
+            return `<div data-kb-key=" " class="kb-key f-thumb w-1/2 max-w-[360px] mx-auto h-11 rounded-lg bg-slate-50 border border-slate-300 flex items-center justify-center text-xs font-en font-semibold text-slate-500 shadow-sm">Space</div>`;
+          }
+          const info = BIJOY_KEYS[k];
+          return `
+            <div data-kb-key="${k}" class="kb-key ${info.f} flex-1 h-12 sm:h-14 rounded-lg bg-slate-50 border border-slate-300 flex flex-col justify-between p-1.5 shadow-sm">
+              <div class="flex items-center justify-between text-[10px] leading-none">
+                <span class="key-en font-en font-bold uppercase text-slate-400">${k === '\\' ? '\\' : k}</span>
+                <span class="key-bn-shift font-bold text-amber-600 text-[11px]">${info.s}</span>
+              </div>
+              <div class="key-bn text-center font-bold text-slate-900 text-base sm:text-lg leading-none">${info.n}</div>
+            </div>
+          `;
+        }).join('');
+        return `<div class="flex items-center justify-center gap-1 sm:gap-1.5">${keysHtml}</div>`;
+      }).join('');
+    }
+
+    function highlightNextKey(expectedKeyChar) {
+      document.querySelectorAll('.kb-key').forEach(el => {
+        el.classList.remove('active-target', 'active-shift');
+      });
+      document.querySelectorAll('.hand-finger').forEach(el => {
+        el.classList.remove('finger-active', 'finger-shift-active');
+      });
+      if (!expectedKeyChar) return;
+
+      const isUpper = expectedKeyChar.length === 1 && expectedKeyChar >= 'A' && expectedKeyChar <= 'Z';
+      const baseKey = isUpper ? expectedKeyChar.toLowerCase() : expectedKeyChar;
+      const targetEl = document.querySelector(`.kb-key[data-kb-key="${CSS.escape(baseKey)}"]`);
+      if (targetEl) targetEl.classList.add('active-target');
+
+      const infoMatch = BIJOY_KEYS[baseKey];
+      if (infoMatch) {
+        if (infoMatch.f === 'f-thumb') {
+          const th = document.querySelector('.hand-finger[data-finger="f-thumb-r"]');
+          if (th) th.classList.add('finger-active');
+        } else {
+          const fg = document.querySelector(`.hand-finger[data-finger="${infoMatch.f}"]`);
+          if (fg) fg.classList.add('finger-active');
+        }
+      }
+
+      if (isUpper) {
+        const rightHandKeys = ['y','u','i','o','p','h','j','k','l','n','m'];
+        const shiftSide = rightHandKeys.includes(baseKey) ? 'SHIFT_L' : 'SHIFT_R';
+        const shiftEl = document.querySelector(`.kb-key[data-kb-key="${shiftSide}"]`);
+        if (shiftEl) shiftEl.classList.add('active-shift');
+        const shiftFinger = shiftSide === 'SHIFT_L' ? 'f-l-pinky' : 'f-r-pinky';
+        const sfg = document.querySelector(`.hand-finger[data-finger="${shiftFinger}"]`);
+        if (sfg) sfg.classList.add('finger-shift-active');
+      }
+
+      const info = BIJOY_KEYS[baseKey];
+      const guideText = document.getElementById('finger-guide-text');
+      if (info) {
+        guideText.textContent = isUpper ? `Shift + ${info.fn}` : info.fn;
+      } else {
+        guideText.textContent = 'প্রস্তুত';
+      }
+    }
+
+    function flashKey(keyChar, ok) {
+      const baseKey = (keyChar >= 'A' && keyChar <= 'Z') ? keyChar.toLowerCase() : keyChar;
+      const el = document.querySelector(`.kb-key[data-kb-key="${CSS.escape(baseKey)}"]`);
+      if (!el) return;
+      const cls = ok ? 'key-correct' : 'key-wrong';
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), 180);
+    }
+
+    // =========================================================================
+    // 9. LESSON ENGINE
+    // =========================================================================
+    function formatKeyLabel(k) {
+      if (k === ' ') return 'Space';
+      if (k >= 'A' && k <= 'Z') return `Shift+${k}`;
+      return k;
+    }
+
+    function startLesson(id) {
+      currentLesson = ALL_LESSONS.find(l => l.id === id);
+      if (!currentLesson) return;
+
+      itemIdx = 0;
+      keyIdx = 0;
+      totalKeysTyped = 0;
+      correctKeysTyped = 0;
+      lessonStartTime = null;
+      lessonFinished = false;
+      stopTimer();
+
+      document.getElementById('lesson-title').textContent = `লেসন ${String(currentLesson.id).padStart(2, '0')}: ${currentLesson.title}`;
+      document.getElementById('lesson-subtitle').textContent = `লক্ষ্য: ${currentLesson.goal} WPM • ${currentLesson.desc}`;
+      document.getElementById('live-wpm').textContent = '0';
+      document.getElementById('live-acc').textContent = '100';
+      document.getElementById('live-time').textContent = '00:00';
+      document.getElementById('lesson-progress-bar').style.width = '0%';
+      document.getElementById('result-modal').classList.add('hidden');
+
+      switchView('lesson');
+      renderLessonStep();
+      document.getElementById('typing-arena').focus();
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimerIfNeeded() {
+      if (lessonStartTime) return;
+      lessonStartTime = Date.now();
+      timerInterval = setInterval(updateLiveStats, 400);
+    }
+
+    function getElapsedSec() {
+      if (!lessonStartTime) return 0;
+      return Math.max(1, (Date.now() - lessonStartTime) / 1000);
+    }
+
+    function updateLiveStats() {
+      const elapsedSec = getElapsedSec();
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = Math.floor(elapsedSec % 60);
+      document.getElementById('live-time').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const wpm = elapsedSec > 0 ? Math.round((correctKeysTyped / 5) / (elapsedSec / 60)) : 0;
+      const acc = totalKeysTyped > 0 ? Math.round((correctKeysTyped / totalKeysTyped) * 100) : 100;
+      document.getElementById('live-wpm').textContent = wpm;
+      document.getElementById('live-acc').textContent = acc;
+    }
+
+    function getTotalLessonKeys() {
+      return currentLesson.items.reduce((sum, it) => sum + it.keys.length, 0);
+    }
+
+    function getCompletedKeysCount() {
+      let c = 0;
+      for (let i = 0; i < itemIdx; i++) c += currentLesson.items[i].keys.length;
+      return c + keyIdx;
+    }
+
+    function renderLessonStep() {
+      const item = currentLesson.items[itemIdx];
+      document.getElementById('lesson-step-label').textContent = `আইটেম ${itemIdx + 1} / ${currentLesson.items.length}`;
+
+      // Display all words in the lesson with highlight on current
+      const displayEl = document.getElementById('target-bangla-display');
+      displayEl.innerHTML = currentLesson.items.map((it, idx) => {
+        if (idx < itemIdx) return `<span class="text-emerald-600 opacity-70 px-1.5 py-0.5">${it.bn}</span>`;
+        if (idx === itemIdx) return `<span class="char-current text-slate-900 px-2.5 py-0.5">${it.bn}</span>`;
+        return `<span class="text-slate-300 px-1.5 py-0.5">${it.bn}</span>`;
+      }).join('');
+
+      // Display English key sequence pills for the current item
+      const pillsEl = document.getElementById('key-sequence-pills');
+      pillsEl.innerHTML = `<span class="text-xs text-slate-500 mr-1">চাপুন:</span>` +
+        item.keys.map((k, idx) => {
+          const cls = idx < keyIdx
+            ? 'bg-emerald-100 text-emerald-700 border-emerald-300 line-through'
+            : idx === keyIdx
+              ? 'bg-sky-600 text-white border-sky-700 scale-105 shadow-sm'
+              : 'bg-white text-slate-600 border-slate-300';
+          const tcCls = idx < keyIdx
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-300 border-b-2'
+            : idx === keyIdx
+              ? 'bg-white text-sky-700 border-sky-300 border-b-4 border-b-sky-500 shadow-sm -translate-y-0.5'
+              : 'bg-white text-slate-600 border-slate-200 border-b-2';
+          return `<span class="font-en text-sm font-bold min-w-[2.2rem] h-9 inline-flex items-center justify-center px-2.5 rounded-lg border transition ${tcCls}">${formatKeyLabel(k)}</span>`;
+        }).join('');
+
+      const pct = Math.round((getCompletedKeysCount() / getTotalLessonKeys()) * 100);
+      document.getElementById('lesson-progress-bar').style.width = `${pct}%`;
+
+      highlightNextKey(item.keys[keyIdx]);
+    }
+
+    function finishLesson() {
+      lessonFinished = true;
+      stopTimer();
+      const elapsedSec = getElapsedSec();
+      const wpm = Math.round((correctKeysTyped / 5) / (elapsedSec / 60));
+      const acc = totalKeysTyped > 0 ? Math.round((correctKeysTyped / totalKeysTyped) * 100) : 100;
+
+      // Star calculation (TypingClub style)
+      let stars = 1;
+      if (acc >= 75) stars = 2;
+      if (acc >= 85 && wpm >= Math.round(currentLesson.goal * 0.5)) stars = 3;
+      if (acc >= 92 && wpm >= Math.round(currentLesson.goal * 0.8)) stars = 4;
+      if (acc >= 96 && wpm >= currentLesson.goal) stars = 5;
+
+      const prev = progress[currentLesson.id];
+      if (!prev || stars > prev.stars || (stars === prev.stars && wpm > prev.wpm)) {
+        progress[currentLesson.id] = { stars, wpm, acc };
+        saveProgress();
+      }
+
+      playTone('win');
+      document.getElementById('modal-lesson-title').textContent = currentLesson.title;
+      document.getElementById('modal-wpm').textContent = `${wpm} WPM`;
+      document.getElementById('modal-acc').textContent = `${acc}%`;
+      document.getElementById('modal-time').textContent = document.getElementById('live-time').textContent;
+
+      const starsWrap = document.getElementById('modal-stars');
+      starsWrap.innerHTML = Array.from({ length: 5 }, (_, i) =>
+        `<span class="star-pop ${i < stars ? 'text-amber-400' : 'text-slate-200'}" style="animation-delay:${i * 70}ms">★</span>`
+      ).join('');
+
+      document.getElementById('modal-feedback').textContent =
+        stars === 5 ? 'অসাধারণ! আপনি এই লেসনের পূর্ণ ৫ স্টার অর্জন করেছেন!'
+        : stars >= 3 ? 'দারুণ উন্নতি! আরেকটু দ্রুত ও নির্ভুল হলেই ৫ স্টার পাবেন।'
+        : 'ভালো শুরু! অক্ষরগুলোর অবস্থান মনে রাখতে আবার অনুশীলন করুন।';
+
+      const nextBtn = document.getElementById('btn-modal-next');
+      const hasNext = ALL_LESSONS.some(l => l.id === currentLesson.id + 1);
+      nextBtn.classList.toggle('hidden', !hasNext);
+
+      document.getElementById('result-modal').classList.remove('hidden');
+      highlightNextKey(null);
+    }
+
+    function handleLessonKeydown(e) {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      if (['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Escape'].includes(e.key)) return;
+      if (e.key === ' ') e.preventDefault();
+      if (lessonFinished) return;
+
+      startTimerIfNeeded();
+      const item = currentLesson.items[itemIdx];
+      const expected = item.keys[keyIdx];
+      totalKeysTyped++;
+
+      if (e.key === expected) {
+        correctKeysTyped++;
+        playTone('ok');
+        flashKey(e.key, true);
+        keyIdx++;
+        if (keyIdx >= item.keys.length) {
+          keyIdx = 0;
+          itemIdx++;
+          if (itemIdx >= currentLesson.items.length) {
+            document.getElementById('lesson-progress-bar').style.width = '100%';
+            updateLiveStats();
+            finishLesson();
+            return;
+          }
+        }
+        updateLiveStats();
+        renderLessonStep();
+      } else {
+        playTone('err');
+        flashKey(e.key, false);
+        updateLiveStats();
+      }
+    }
+
+    // =========================================================================
+    // 10. FREE BIJOY PRACTICE ENGINE
+    // =========================================================================
+    const VOWEL_AFTER_G = {
+      'f': 'আ', 'd': 'ই', 'D': 'ঈ', 's': 'উ', 'S': 'ঊ',
+      'a': 'ঋ', 'c': 'এ', 'C': 'ঐ', 'X': 'ঔ'
+    };
+
+    function handlePracticeKeydown(e) {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      if (['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Escape'].includes(e.key)) return;
+
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        practicePendingPrefix = '';
+        practiceBuffer = Array.from(practiceBuffer).slice(0, -1).join('');
+        renderPractice();
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        practiceBuffer += '\n';
+        renderPractice();
+        return;
+      }
+      if (e.key === ' ') {
+        e.preventDefault();
+        practicePendingPrefix = '';
+        practiceBuffer += ' ';
+        renderPractice();
+        return;
+      }
+
+      const k = e.key;
+      const isUpper = k.length === 1 && k >= 'A' && k <= 'Z';
+      const base = isUpper ? k.toLowerCase() : k;
+      const entry = BIJOY_KEYS[base];
+      if (!entry) return;
+      e.preventDefault();
+
+      // Vowel rule: g + kar -> vowel sign
+      if (practicePendingPrefix === 'g' && VOWEL_AFTER_G[k]) {
+        practiceBuffer = Array.from(practiceBuffer).slice(0, -1).join('') + VOWEL_AFTER_G[k];
+        practicePendingPrefix = '';
+      } else {
+        const ch = isUpper ? entry.s : entry.n;
+        practiceBuffer += ch;
+        practicePendingPrefix = (k === 'g') ? 'g' : '';
+      }
+
+      playTone('ok');
+      document.getElementById('practice-last-key').textContent = `${formatKeyLabel(k)} → ${isUpper ? entry.s : entry.n}`;
+      renderPractice();
+    }
+
+    function renderPractice() {
+      const out = document.getElementById('practice-output');
+      if (!practiceBuffer) {
+        out.innerHTML = `<span class="text-slate-400 text-lg">এখানে ক্লিক করে টাইপ শুরু করুন... (যেমন: <span class="font-en font-semibold">j+f</span> = কা, <span class="font-en font-semibold">d+j</span> = কি, <span class="font-en font-semibold">g+f</span> = আ)</span>`;
+      } else {
+        out.textContent = practiceBuffer;
+        const caret = document.createElement('span');
+        caret.className = 'typing-caret ml-0.5';
+        out.appendChild(caret);
+      }
+      const chars = Array.from(practiceBuffer).length;
+      const words = practiceBuffer.trim() ? practiceBuffer.trim().split(/\s+/).length : 0;
+      document.getElementById('practice-char-count').textContent = chars;
+      document.getElementById('practice-word-count').textContent = words;
+    }
+
+    // =========================================================================
+    // 11. REFERENCE CHART RENDERING
+    // =========================================================================
+    function renderCharts() {
+      const consKeys = ['j','o','q','y','u','i','t','e','k','l','b','r','h','m','w','v','n','p','\\'];
+      document.getElementById('chart-consonants').innerHTML = consKeys.map(k => {
+        const it = BIJOY_KEYS[k];
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-3 py-2 font-en font-bold text-slate-700">${k === '\\' ? '\\' : k.toUpperCase()}</td>
+            <td class="px-3 py-2 text-lg font-bold text-slate-900">${it.n}</td>
+            <td class="px-3 py-2 text-lg font-bold text-amber-700">${it.s}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const vowels = [
+        ['অ', '—', 'Shift + F'], ['আ / া', 'F', 'G + F'],
+        ['ই / ি', 'D', 'G + D'], ['ঈ / ী', 'Shift + D', 'G + Shift + D'],
+        ['উ / ু', 'S', 'G + S'], ['ঊ / ূ', 'Shift + S', 'G + Shift + S'],
+        ['ঋ / ৃ', 'A', 'G + A'], ['এ / ে', 'C', 'G + C'],
+        ['ঐ / ৈ', 'Shift + C', 'G + Shift + C'], ['ও / ো', 'C + বর্ণ + F', 'X'],
+        ['ঔ / ৌ', 'C + বর্ণ + Shift+X', 'G + Shift + X']
+      ];
+      document.getElementById('chart-vowels').innerHTML = vowels.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2 font-bold text-slate-900">${r[0]}</td>
+          <td class="px-3 py-2 font-en text-xs text-slate-600">${r[1]}</td>
+          <td class="px-3 py-2 font-en text-xs font-semibold text-teal-700">${r[2]}</td>
+        </tr>
+      `).join('');
+
+      const jukts = [
+        ['ক্ত (ক+ত)', 'J + G + K'],
+        ['ক্ষ (ক+ষ)', 'J + G + (Shift+N)'],
+        ['হ্ম (হ+ম)', 'I + G + M'],
+        ['ক্ষ্ম (ক+ষ+ম)', 'J + G + (Shift+N) + G + M'],
+        ['জ্ঞ (জ+ঞ)', 'U + G + (Shift+I)'],
+        ['ঞ্জ (ঞ+জ)', '(Shift+I) + G + U'],
+        ['ঞ্চ (ঞ+চ)', '(Shift+I) + G + Y'],
+        ['ব্ব (ব+ব)', 'H + G + H'],
+        ['ল্ল (ল+ল)', '(Shift+V) + G + (Shift+V)'],
+        ['ত্ত (ত+ত)', 'K + G + K'],
+        ['ত্র (ত+র-ফলা)', 'K + Z'],
+        ['হৃ (হ+ঋ-কার)', 'I + A'],
+        ['ক্র (ক+র-ফলা)', 'J + Z'],
+        ['ন্ত্র (ন+ত+র-ফলা)', 'B + G + K + Z'],
+        ['দ্ধ (দ+ধ)', 'L + G + (Shift+L)'],
+        ['দ্ভ (দ+ভ)', 'L + G + (Shift+H)'],
+        ['ক্স (ক+স)', 'J + G + N'],
+        ['ক্ম (ক+ম)', 'J + G + M'],
+        ['ক্ল (ক+ল)', 'J + G + (Shift+V)'],
+        ['ঙ্গ (ঙ+গ)', 'Q + G + O'],
+        ['চ্ছ (চ+ছ)', 'Y + G + (Shift+Y)'],
+        ['ক্ক (ক+ক)', 'J + G + J'],
+        ['গ্ধ (গ+ধ)', 'O + G + (Shift+L)'],
+        ['গ্ম (গ+ম)', 'O + G + M'],
+        ['গ্র (গ+র-ফলা)', 'O + Z'],
+        ['গ্ল (গ+ল)', 'O + G + (Shift+V)'],
+        ['গ্রু (গ+র+ু)', 'O + Z + S'],
+        ['ঙ্ক (ঙ+ক)', 'Q + G + J'],
+        ['ঙ্খ (ঙ+খ)', 'Q + G + (Shift+J)'],
+        ['জ্জ (জ+জ)', 'U + G + U'],
+        ['স্থ (স+থ)', 'N + G + (Shift+K)'],
+        ['ন্দ (ন+দ)', 'B + G + L'],
+        ['ষ্ট (ষ+ট)', '(Shift+N) + G + T'],
+        ['প্র (প+র-ফলা)', 'R + Z'],
+        ['ব্য (ব+য-ফলা)', 'H + (Shift+Z)'],
+        ['দ্ম (দ+ম)', 'L + G + M'],
+        ['ট্ট (ট+ট)', 'T + G + T'],
+        ['ণ্ঠ (ণ+ঠ)', '(Shift+B) + G + (Shift+T)'],
+        ['ত্থ (ত+থ)', 'K + G + (Shift+K)'],
+        ['ত্ত্ব (ত+ত+ব)', 'K + G + K + G + H'],
+        ['দ্ব (দ+ব)', 'L + G + H'],
+        ['ত্ম (ত+ম)', 'K + G + M'],
+        ['ত্রু (ত+র-ফলা+ু)', 'K + Z + S'],
+        ['দ্রু (দ+র-ফলা+ু)', 'L + Z + S'],
+        ['ধ্রু (ধ+র-ফলা+ু)', '(Shift+L) + Z + S'],
+        ['ন্থ (ন+থ)', 'B + G + (Shift+K)'],
+        ['ন্ব (ন+ব)', 'B + G + H'],
+        ['ন্ম (ন+ম)', 'B + G + M'],
+        ['ন্ট্রা (ন+ট+র-ফলা+া)', 'B + G + T + Z + F'],
+        ['ন্দ্র (ন+দ+র-ফলা)', 'B + G + L + Z'],
+        ['ন্ধ (ন+ধ)', 'B + G + (Shift+L)'],
+        ['ব্ধ (ব+ধ)', 'H + G + (Shift+L)'],
+        ['ভ্র (ভ+র-ফলা)', '(Shift+H) + Z'],
+        ['ভ্রূ (ভ+র-ফলা+ূ)', '(Shift+H) + Z + (Shift+S)'],
+        ['ম্ন (ম+ন)', 'M + G + B'],
+        ['ল্কা (ল+ক+া)', '(Shift+V) + G + J + F'],
+        ['শ্ম (শ+ম)', '(Shift+M) + G + M'],
+        ['ষ্ক (ষ+ক)', '(Shift+N) + G + J'],
+        ['ষ্ঠ (ষ+ঠ)', '(Shift+N) + G + (Shift+T)'],
+        ['ষ্প (ষ+প)', '(Shift+N) + G + R'],
+        ['ষ্ফ (ষ+ফ)', '(Shift+N) + G + (Shift+R)'],
+        ['ষ্ট্র (ষ+ট+র-ফলা)', '(Shift+N) + G + T + Z'],
+        ['ষ্ণ (ষ+ণ)', '(Shift+N) + G + (Shift+B)'],
+        ['ষ্ম (ষ+ম)', '(Shift+N) + G + M'],
+        ['স্ত্র (স+ত+র-ফলা)', 'N + G + K + Z'],
+        ['স্ক্র (স+ক+র-ফলা)', 'N + G + J + Z'],
+        ['হ্ন (হ+ন)', 'I + G + B'],
+        ['স্ফ (স+ফ)', 'N + G + (Shift+R)'],
+        ['চ্ছ্ব (চ+ছ+ব)', 'Y + G + (Shift+Y) + G + H'],
+        ['হ্ব (হ+ব)', 'I + G + H'],
+        ['শ্ব (শ+ব)', '(Shift+M) + G + H'],
+        ['ঞ্ছ (ঞ+ছ)', '(Shift+I) + G + (Shift+Y)'],
+        ['ক্য (ক+য-ফলা)', 'J + (Shift+Z)'],
+        ['ট্র (ট+র-ফলা)', 'T + Z'],
+        ['র্ম (রেফ+ম)', 'M + (Shift+A)'],
+        ['দাঁড়ি (।)', 'Shift + G']
+      ];
+      document.getElementById('chart-juktakkhor').innerHTML = jukts.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2 font-bold text-slate-900">${r[0]}</td>
+          <td class="px-3 py-2 font-en text-xs font-semibold text-indigo-700">${r[1]}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 12. EVENT LISTENERS & INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderKeyboard();
+      renderCharts();
+      renderCourses();
+
+      document.getElementById('nav-brand').addEventListener('click', () => switchView('courses'));
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-sound').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+        document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+        showToast(soundEnabled ? 'সাউন্ড চালু করা হয়েছে' : 'সাউন্ড বন্ধ করা হয়েছে');
+      });
+
+      document.querySelectorAll('.mod-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeModuleFilter = btn.dataset.filter;
+          document.querySelectorAll('.mod-filter').forEach(b => {
+            const active = b.dataset.filter === activeModuleFilter;
+            b.classList.toggle('bg-sky-600', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-slate-600', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-slate-200', !active);
+          });
+          renderCourses();
+        });
+      });
+
+      document.getElementById('btn-reset-progress').addEventListener('click', () => {
+        progress = {};
+        saveProgress();
+        renderCourses();
+        showToast('সব প্রগ্রেস রিসেট হয়েছে');
+      });
+
+      document.getElementById('btn-back-courses').addEventListener('click', () => switchView('courses'));
+      document.getElementById('btn-restart-lesson').addEventListener('click', () => {
+        if (currentLesson) startLesson(currentLesson.id);
+      });
+      document.getElementById('btn-toggle-hands').addEventListener('click', () => {
+        showHands = !showHands;
+        document.getElementById('hands-overlay').classList.toggle('hidden', !showHands);
+        const btn = document.getElementById('btn-toggle-hands');
+        btn.classList.toggle('bg-sky-50', showHands);
+        btn.classList.toggle('text-sky-700', showHands);
+        btn.classList.toggle('border-sky-200', showHands);
+        btn.classList.toggle('text-slate-600', !showHands);
+        btn.classList.toggle('border-slate-200', !showHands);
+      });
+      document.getElementById('btn-toggle-kb').addEventListener('click', () => {
+        showKeyboard = !showKeyboard;
+        document.getElementById('virtual-keyboard-wrap').classList.toggle('hidden', !showKeyboard);
+        document.getElementById('btn-toggle-kb').textContent = showKeyboard ? 'কিবোর্ড লুকান' : 'কিবোর্ড দেখান';
+      });
+
+      document.getElementById('btn-modal-retry').addEventListener('click', () => {
+        if (currentLesson) startLesson(currentLesson.id);
+      });
+      document.getElementById('btn-modal-next').addEventListener('click', () => {
+        if (currentLesson && ALL_LESSONS.some(l => l.id === currentLesson.id + 1)) {
+          startLesson(currentLesson.id + 1);
+        }
+      });
+
+      // Global keydown router for active views
+      window.addEventListener('keydown', (e) => {
+        if (!document.getElementById('view-lesson').classList.contains('hidden')) {
+          handleLessonKeydown(e);
+        } else if (!document.getElementById('view-practice').classList.contains('hidden')) {
+          handlePracticeKeydown(e);
+        }
+      });
+
+      // Free practice controls
+      document.getElementById('btn-clear-practice').addEventListener('click', () => {
+        practiceBuffer = '';
+        practicePendingPrefix = '';
+        document.getElementById('practice-last-key').textContent = '—';
+        renderPractice();
+        document.getElementById('practice-output').focus();
+      });
+
+      document.getElementById('btn-copy-practice').addEventListener('click', () => {
+        if (!practiceBuffer) {
+          showToast('কপি করার মতো কোনো লেখা নেই');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(practiceBuffer).then(
+            () => showToast('বাংলা লেখা কপি হয়েছে!'),
+            () => fallbackCopy(practiceBuffer)
+          );
+        } else {
+          fallbackCopy(practiceBuffer);
+        }
+      });
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('বাংলা লেখা কপি হয়েছে!');
+      } catch (e) {
+        showToast('কপি করা যায়নি');
+      }
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
